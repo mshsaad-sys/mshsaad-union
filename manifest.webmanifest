@@ -1,0 +1,10 @@
+{
+  "name": "اتحاد ملاك اليسر - نظام الحسابات",
+  "short_name": "اتحاد اليسر",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#102a43",
+  "lang": "ar",
+  "dir": "rtl"
+}

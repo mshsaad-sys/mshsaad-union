@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102a43" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>اتحاد ملاك اليسر - نظام الحسابات</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --blue: #1d4ed8;
+      --green: #15803d;
+      --red: #b91c1c;
+      --orange: #c2410c;
+      --purple: #6d28d9;
+      --teal: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+    }
+    * { box-sizing: border-box; font-family: Tahoma, "Segoe UI", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    .top-banner {
+      background: linear-gradient(90deg, #102a43 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .top-banner h1 { margin: 0; font-size: 20px; }
+    .top-sub { font-size: 12px; opacity: 0.92; margin-top: 4px; }
+
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: none;
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-weight: bold;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    .b-blue { background: var(--blue); color: #fff; }
+    .b-green { background: var(--green); color: #fff; }
+    .b-red { background: var(--red); color: #fff; }
+    .b-orange { background: var(--orange); color: #fff; }
+    .b-purple { background: var(--purple); color: #fff; }
+    .b-teal { background: var(--teal); color: #fff; }
+    .b-white { background: #fff; color: var(--navy); }
+
+    .wrap { max-width: 1420px; margin: 16px auto; padding: 0 12px; }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .months-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .m-btn {
+      background: #e2e8f0;
+      color: var(--navy);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+    .m-btn.active { background: var(--purple); color: #fff; }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .s-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-right: 6px solid var(--blue);
+      border-radius: 9px;
+      padding: 12px;
+    }
+    .s-box.c-green { border-right-color: var(--green); background: #f0fdf4; }
+    .s-box.c-orange { border-right-color: var(--orange); background: #fff7ed; }
+    .s-box.c-red { border-right-color: var(--red); background: #fef2f2; }
+    .s-box.c-purple { border-right-color: var(--purple); background: #f5f3ff; }
+    .s-box.c-teal { border-right-color: var(--teal); background: #f0fdfa; }
+    .s-title { font-size: 12px; color: #475569; font-weight: bold; margin-bottom: 5px; }
+    .s-num { font-size: 18px; font-weight: bold; }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .box-head {
+      padding: 8px 12px;
+      border-radius: 7px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .h-blue { background: var(--blue); }
+    .h-green { background: var(--green); }
+    .h-orange { background: var(--orange); }
+    .h-purple { background: var(--purple); }
+    .h-teal { background: var(--teal); }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; color: #334155; }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border: 1px solid var(--border); padding: 7px; text-align: center; }
+    th { background: #1e293b; color: #fff; }
+
+    tr.area-140 td { background: #eff6ff; }
+    tr.area-145 td { background: #f5f3ff; }
+    tr.area-160 td { background: #ecfdf5; }
+
+    .area-tag-140 { background: #dbeafe; color: #1e40af; padding: 2px 7px; border-radius: 5px; font-weight: bold; }
+    .area-tag-145 { background: #ede9fe; color: #5b21b6; padding: 2px 7px; border-radius: 5px; font-weight: bold; }
+    .area-tag-160 { background: #d1fae5; color: #065f46; padding: 2px 7px; border-radius: 5px; font-weight: bold; }
+
+    .badge-unpaid {
+      background: #ffedd5;
+      color: var(--orange);
+      border: 1px solid #fdba74;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .badge-paid {
+      background: #dcfce7;
+      color: var(--green);
+      border: 1px solid #86efac;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .badge-late {
+      background: #fee2e2;
+      color: var(--red);
+      border: 1px solid #fca5a5;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .txt-red { color: var(--red); font-weight: bold; }
+    .txt-green { color: var(--green); font-weight: bold; }
+    .txt-orange { color: var(--orange); font-weight: bold; }
+    .txt-blue { color: var(--blue); font-weight: bold; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .mini { padding: 4px 8px; font-size: 11px; }
+    .search-line { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+    .search-line input { max-width: 340px; }
+    .msg-ok { color: var(--green); font-weight: bold; font-size: 12.5px; margin-top: 8px; }
+
+    @media print {
+      .top-banner, .nav-strip, .months-strip, #collectionForm, #expenseForm, .no-print { display: none !important; }
+      body { background: #fff; }
+      .box { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="authGate" style="position:fixed;inset:0;z-index:99999;background:#f1f5f9;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Tahoma,Arial,sans-serif">
+    <div style="background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:24px;max-width:430px;width:100%;box-shadow:0 10px 30px #0f172a18;text-align:center">
+      <h2 style="color:#102a43;margin-top:0">اتحاد ملاك اليسر</h2>
+      <p id="authMessage">سجّل الدخول بالبريد الإلكتروني للوصول إلى الحسابات ومزامنتها.</p>
+      <input id="authEmail" type="email" value="mshsaad@gmail.com" readonly style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:8px;text-align:center;direction:ltr;margin:8px 0" />
+      <button id="sendOtpBtn" type="button" onclick="sendLoginLink()" style="width:100%;padding:12px;background:#1d4ed8;color:white;border:0;border-radius:8px;font-size:16px">إرسال رابط الدخول إلى بريدي</button>
+      <button id="signOutBtn" type="button" onclick="signOutApp()" style="display:none;margin-top:10px;padding:9px 16px">تسجيل الخروج</button>
+      <p style="font-size:12px;color:#64748b">يلزم إعداد قاعدة البيانات وسياسات الحماية مرة واحدة قبل أول استخدام.</p>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <div class="top-banner">
+    <div>
+      <h1>اتحاد ملاك اليسر • نظام الحسابات</h1>
+      <div class="top-sub" id="metaLine">السنة: 2026 • يناير • 36 وحدة</div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="b-white" onclick="openTab('settings')">الإعدادات</button>
+      <button type="button" class="b-white" onclick="openTab('closing')">الختامي و PDF</button>
+      <button type="button" class="b-white" onclick="exportBackup()">نسخة احتياطية</button>
+      <button type="button" class="b-white" onclick="document.getElementById('restoreFile').click()">استعادة نسخة</button>
+      <input id="restoreFile" type="file" accept="application/json,.json" hidden onchange="restoreBackup(event)" />
+      <button type="button" class="b-red" onclick="clearAll()">تفريغ كل الحقول والمدخلات</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="nav-strip">
+      <button type="button" class="b-blue" onclick="openTab('dashboard')">كشف الشقق والتحصيل</button>
+      <button type="button" class="b-orange" onclick="openTab('expenses')">المصروفات</button>
+      <button type="button" class="b-purple" onclick="openTab('closing')">الحساب الختامي (شهري / سنوي / PDF)</button>
+      <button type="button" class="b-teal" onclick="openTab('settings')">صفحة الإعدادات</button>
+    </div>
+
+    <div class="months-strip" id="monthsBar"></div>
+    <div class="summary-row" id="summaryBoxes"></div>
+
+    <div id="sec-dashboard" class="box">
+      <div class="box-head h-blue">تسجيل / تعديل تحصيل شقة وخصم الرصيد الدائن</div>
+      <form id="collectionForm" onsubmit="saveTx(event)">
+        <input type="hidden" id="txEditId" value="" />
+        <div class="fields">
+          <div>
+            <label for="txApt">الشقة</label>
+            <select id="txApt"></select>
+          </div>
+          <div>
+            <label for="txPaid">المبلغ المدفوع (ج.م)</label>
+            <input type="number" id="txPaid" min="0" step="0.01" required />
+          </div>
+          <div>
+            <label for="txCreditDebt">رصيد دائن من أصل الدين (ج.م)</label>
+            <input type="number" id="txCreditDebt" min="0" step="0.01" value="0" />
+          </div>
+          <div>
+            <label for="txNote">ملاحظة</label>
+            <input type="text" id="txNote" placeholder="مثال: سداد مقدم / تسوية أصل دين" />
+          </div>
+        </div>
+        <div class="btn-row" style="justify-content:flex-start;">
+          <button type="submit" class="b-green" id="txSubmitBtn">حفظ التحصيل</button>
+          <button type="button" class="b-red" onclick="clearTxForm()">تفريغ الحقول</button>
+        </div>
+      </form>
+
+      <div class="box-head h-green" style="margin-top:18px;">كشف حالة الشقق والمتأخرات (36 وحدة • 3 شقق لكل دور)</div>
+      <div class="search-line no-print">
+        <input type="text" id="searchBox" oninput="render()" placeholder="بحث باسم المالك، رقم الشقة، الدور، أو المساحة..." />
+        <button type="button" class="b-blue mini" onclick="document.getElementById('searchBox').value=''; render();">مسح البحث</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الشقة</th>
+              <th>الدور</th>
+              <th>المساحة</th>
+              <th>اسم صاحب الشقة</th>
+              <th>رقم الموبايل</th>
+              <th>حالة السداد</th>
+              <th>الاشتراك</th>
+              <th>رصيد دائن (مقدم)</th>
+              <th>مدفوع الشهر</th>
+              <th>المتأخرات</th>
+              <th>الرصيد الصافي</th>
+              <th class="no-print">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="aptsRows"></tbody>
+        </table>
+      </div>
+
+      <div class="box-head h-purple" style="margin-top:18px;">سجل حركات التحصيل للشهر المحدد (تعديل / حذف)</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الشقة</th>
+              <th>صاحب الشقة</th>
+              <th>المدفوع</th>
+              <th>رصيد دائن من أصل الدين</th>
+              <th>ملاحظة</th>
+              <th class="no-print">تحكم</th>
+            </tr>
+          </thead>
+          <tbody id="txRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="sec-expenses" class="box" style="display:none;">
+      <div class="box-head h-orange">تسجيل / تعديل مصروفات الشهر</div>
+      <form id="expenseForm" onsubmit="saveExp(event)">
+        <input type="hidden" id="expEditId" value="" />
+        <div class="fields">
+          <div>
+            <label for="expCat">بند المصروف</label>
+            <select id="expCat">
+              <option value="صيانة الأسانسير">صيانة الأسانسير</option>
+              <option value="أجر البواب">أجر البواب</option>
+              <option value="شحن كهرباء">شحن كهرباء</option>
+              <option value="صيانة عامة">صيانة عامة</option>
+              <option value="طوارئ">طوارئ</option>
+              <option value="مصاريف أخرى">مصاريف أخرى</option>
+            </select>
+          </div>
+          <div>
+            <label for="expAmt">المبلغ (ج.م)</label>
+            <input type="number" id="expAmt" min="0" step="0.01" required />
+          </div>
+          <div>
+            <label for="expNote">ملاحظة</label>
+            <input type="text" id="expNote" placeholder="تفاصيل المصروف" />
+          </div>
+        </div>
+        <div class="btn-row" style="justify-content:flex-start;">
+          <button type="submit" class="b-orange">حفظ المصروف</button>
+          <button type="button" class="b-red" onclick="clearExpForm()">تفريغ الحقول</button>
+        </div>
+      </form>
+
+      <div class="box-head h-teal" style="margin-top:18px;">مصروفات الشهر المسجلة</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>البند</th>
+              <th>المبلغ</th>
+              <th>ملاحظة</th>
+              <th class="no-print">تحكم</th>
+            </tr>
+          </thead>
+          <tbody id="expRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="sec-closing" class="box" style="display:none;">
+      <div class="box-head h-purple">الحساب الختامي الشهري والسنوي وتصدير PDF</div>
+      <div class="btn-row no-print" style="justify-content:flex-start; margin-bottom:12px;">
+        <button type="button" class="b-blue" onclick="exportPdf('monthly')">تصدير الملخص الشهري إلى PDF</button>
+        <button type="button" class="b-green" onclick="exportPdf('annual')">تصدير الملخص السنوي إلى PDF</button>
+      </div>
+      <div id="closingBox"></div>
+    </div>
+
+    <div id="sec-settings" class="box" style="display:none;">
+      <div class="box-head h-teal">صفحة الإعدادات (تحديد السنة، الاشتراك، وبيانات الشقق)</div>
+      <div class="fields">
+        <div>
+          <label for="setYear">تحديد السنة</label>
+          <input type="number" id="setYear" min="2020" max="2099" step="1" />
+        </div>
+        <div>
+          <label for="setOpenCash">رصيد افتتاح الصندوق للسنة (ج.م)</label>
+          <input type="number" id="setOpenCash" step="0.01" />
+        </div>
+        <div>
+          <label for="setBulkFee">تطبيق اشتراك موحد على الشقق</label>
+          <div style="display:flex; gap:6px;">
+            <input type="number" id="setBulkFee" placeholder="مثال: 700" min="0" step="0.01" />
+            <button type="button" class="b-blue" onclick="applyBulk()">تطبيق</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>الشقة</th>
+              <th>الدور</th>
+              <th>المساحة (م²)</th>
+              <th>اسم صاحب الشقة</th>
+              <th>رقم الموبايل</th>
+              <th>الاشتراك (ج.م)</th>
+              <th>رصيد افتتاحي / دائن (ج.م)</th>
+            </tr>
+          </thead>
+          <tbody id="setRows"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row" style="justify-content:flex-start; margin-top:12px;">
+        <button type="button" class="b-green" onclick="saveSettings()">حفظ وتطبيق الإعدادات</button>
+        <button type="button" class="b-red" onclick="clearAll()">تفريغ كل الحقول والمدخلات</button>
+      </div>
+      <div id="setMsg" class="msg-ok"></div>
+    </div>
+    <div id="saveStatus" style="text-align:center;color:#475569;font-size:12px;margin:8px 0 16px;">الحفظ المحلي مع مزامنة سحابية بعد تسجيل الدخول</div>
+  </div>
+
+  <script>
+    const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    const KEY = "yousser_union_areas_v2";
+    const SUPABASE_URL = "https://rlprxtahhqfnjiebklsr.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_DVsKKSneK898xSdDXn1VOQ_UjBilkwQ";
+    const ADMIN_EMAIL = "mshsaad@gmail.com";
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    let syncChain = Promise.resolve();
+    let authenticated = false;
+    let remoteReady = false;
+
+    async function sendLoginLink() {
+      const msg = document.getElementById("authMessage");
+      const btn = document.getElementById("sendOtpBtn");
+      btn.disabled = true; msg.textContent = "جارٍ إرسال رابط الدخول...";
+      const { error } = await supabase.auth.signInWithOtp({ email: ADMIN_EMAIL, options: { emailRedirectTo: location.href.split("#")[0] } });
+      btn.disabled = false;
+      msg.textContent = error ? ("تعذر الإرسال: " + error.message) : "تم إرسال رابط الدخول. افتح بريدك واضغط الرابط للمتابعة.";
+    }
+
+    async function signOutApp() {
+      await supabase.auth.signOut();
+      authenticated = false; remoteReady = false;
+      document.getElementById("authGate").style.display = "flex";
+      document.getElementById("authMessage").textContent = "تم تسجيل الخروج.";
+      document.getElementById("signOutBtn").style.display = "none";
+    }
+
+    async function startCloudSession(session) {
+      if (!session || !session.user || (session.user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+        authenticated = false;
+        document.getElementById("authGate").style.display = "flex";
+        document.getElementById("authMessage").textContent = "هذا البريد غير مصرح له بالدخول.";
+        if (session) await supabase.auth.signOut();
+        return;
+      }
+      authenticated = true;
+      document.getElementById("authGate").style.display = "none";
+      document.getElementById("signOutBtn").style.display = "inline-block";
+      document.getElementById("authMessage").textContent = "تم التحقق من الحساب.";
+      const status = document.getElementById("saveStatus");
+      if (status) status.textContent = "جارٍ تحميل بيانات الحسابات من قاعدة البيانات...";
+      try {
+        const { data, error } = await supabase.from("union_state").select("state").eq("id", 1).maybeSingle();
+        if (error) throw error;
+        if (data && data.state && Array.isArray(data.state.apartments) && data.state.monthsData) {
+          state = data.state;
+          localStorage.setItem(KEY, JSON.stringify(state));
+        } else {
+          const { error: insertError } = await supabase.from("union_state").upsert({ id: 1, state: state, updated_by: session.user.id });
+          if (insertError) throw insertError;
+        }
+        remoteReady = true;
+        render();
+        if (status) status.textContent = "متصل بقاعدة البيانات المركزية • تمت المزامنة";
+      } catch (err) {
+        remoteReady = false;
+        if (status) status.textContent = "تعذر الاتصال بقاعدة البيانات: " + err.message + " • البيانات المحلية محفوظة";
+      }
+    }
+
+    supabase.auth.onAuthStateChange((_event, session) => { if (session) setTimeout(() => startCloudSession(session), 0); });
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) startCloudSession(data.session);
+      else document.getElementById("authGate").style.display = "flex";
+    });
+
+    function initApts() {
+      const areas = [140, 145, 160];
+      const fees = [700, 725, 800];
+      const arr = [];
+      for (let i = 1; i <= 36; i++) {
+        const fl = Math.ceil(i / 3);
+        const u = ((i - 1) % 3) + 1;
+        const idx = (i - 1) % 3;
+        arr.push({
+          id: i,
+          name: "شقة " + i,
+          floor: "الدور " + fl,
+          area: areas[idx],
+          owner: "مالك شقة " + i + " (" + fl + "-" + u + ")",
+          phone: "",
+          fee: fees[idx],
+          balance: 0
+        });
+      }
+      return arr;
+    }
+
+    function newState(year, cash, carried) {
+      const monthsData = {};
+      for (let m = 0; m < 12; m++) monthsData[m] = { transactions: [], expenses: [] };
+      return {
+        year: year || 2026,
+        activeMonth: 0,
+        openingCash: Number(cash || 0),
+        apartments: carried ? carried.map(function(a) { return Object.assign({}, a); }) : initApts(),
+        monthsData: monthsData
+      };
+    }
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && Array.isArray(p.apartments) && p.monthsData) return p;
+        }
+      } catch (e) {}
+      return newState(2026, 0, null);
+    }
+
+    let state = load();
+
+    function persist() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+        const s = document.getElementById("saveStatus");
+        if (s) s.textContent = "تم الحفظ محليًا • جارٍ تجهيز المزامنة...";
+      } catch (e) {
+        alert("تعذر حفظ البيانات. يرجى تصدير نسخة احتياطية أو إخلاء مساحة التخزين.");
+        return;
+      }
+      if (!authenticated || !remoteReady) return;
+      const snapshot = JSON.parse(JSON.stringify(state));
+      syncChain = syncChain.then(async function() {
+        if (!navigator.onLine) throw new Error("لا يوجد اتصال بالإنترنت؛ ستبقى البيانات محفوظة محليًا");
+        const { data: userData } = await supabase.auth.getUser();
+        if (!userData.user || userData.user.email.toLowerCase() !== ADMIN_EMAIL) throw new Error("انتهت جلسة الدخول");
+        const { error } = await supabase.from("union_state").upsert({ id: 1, state: snapshot, updated_by: userData.user.id });
+        if (error) throw error;
+        const s = document.getElementById("saveStatus");
+        if (s) s.textContent = "تم الحفظ والمزامنة مع قاعدة البيانات المركزية • " + new Date().toLocaleString("ar-EG");
+      }).catch(function(err) {
+        const s = document.getElementById("saveStatus");
+        if (s) s.textContent = "الحفظ المحلي مكتمل؛ تعذرت المزامنة: " + err.message;
+      });
+    }
+
+    window.addEventListener("online", function() {
+      if (authenticated && remoteReady) persist();
+    });
+
+    function exportBackup() {
+      const payload = {
+        app: "Yousser Union Accounts",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        state: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type: "application/json;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "yousser-union-backup-" + state.year + "-" + new Date().toISOString().slice(0,10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function restoreBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function() {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const candidate = parsed && parsed.state ? parsed.state : parsed;
+          if (!candidate || !Array.isArray(candidate.apartments) || !candidate.monthsData) {
+            throw new Error("invalid backup");
+          }
+          if (!confirm("سيتم استبدال البيانات الحالية بمحتويات النسخة الاحتياطية. هل تريد المتابعة؟")) return;
+          state = candidate;
+          persist();
+          render();
+          alert("تمت استعادة النسخة الاحتياطية بنجاح.");
+        } catch (err) {
+          alert("ملف النسخة الاحتياطية غير صالح أو غير متوافق.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function num(n) {
+      return Number(n || 0).toLocaleString("en-US");
+    }
+
+    function calcBalances(upToMonth) {
+      const map = {};
+      state.apartments.forEach(function(a) {
+        const b = Number(a.balance || 0);
+        map[a.id] = Object.assign({}, a, {
+          currentCredit: b > 0 ? b : 0,
+          currentDebt: b < 0 ? Math.abs(b) : 0,
+          monthDue: 0,
+          monthPaid: 0,
+          monthCovered: 0
+        });
+      });
+
+      let cash = Number(state.openingCash || 0);
+      let out = { aptMap: map, monthStartCash: cash, monthEndCash: cash, monthCollected: 0, monthExpenses: 0 };
+
+      for (let m = 0; m <= upToMonth; m++) {
+        const md = state.monthsData[m] || { transactions: [], expenses: [] };
+        const startCash = cash;
+        let collected = 0;
+        let expenses = 0;
+
+        Object.keys(map).forEach(function(k) {
+          const apt = map[k];
+          apt.monthDue = 0;
+          apt.monthPaid = 0;
+          apt.monthCovered = 0;
+
+          const f = Number(apt.fee || 0);
+          if (f > 0) {
+            apt.monthDue = f;
+            let rem = f;
+            if (apt.currentCredit > 0) {
+              const used = Math.min(apt.currentCredit, rem);
+              apt.currentCredit -= used;
+              rem -= used;
+              apt.monthCovered = used;
+            }
+            if (rem > 0) apt.currentDebt += rem;
+          }
+        });
+
+        (md.transactions || []).forEach(function(tx) {
+          const apt = map[tx.aptId];
+          if (!apt) return;
+          const paid = Number(tx.paidAmount || 0);
+          const offset = Number(tx.creditDebtOffset || 0);
+          apt.monthPaid += paid;
+          collected += paid;
+          cash += paid;
+
+          if (offset > 0) apt.currentDebt = Math.max(0, apt.currentDebt - offset);
+
+          if (paid > 0) {
+            if (apt.currentDebt > 0) {
+              const s = Math.min(apt.currentDebt, paid);
+              apt.currentDebt -= s;
+              const extra = paid - s;
+              if (extra > 0) apt.currentCredit += extra;
+            } else {
+              apt.currentCredit += paid;
+            }
+          }
+        });
+
+        (md.expenses || []).forEach(function(exp) {
+          const amt = Number(exp.amount || 0);
+          expenses += amt;
+          cash -= amt;
+        });
+
+        out = {
+          aptMap: map,
+          monthStartCash: startCash,
+          monthEndCash: cash,
+          monthCollected: collected,
+          monthExpenses: expenses
+        };
+      }
+      return out;
+    }
+
+    function renderMonths() {
+      const bar = document.getElementById("monthsBar");
+      bar.innerHTML = "";
+      MONTHS.forEach(function(name, idx) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "m-btn" + (idx === state.activeMonth ? " active" : "");
+        b.textContent = name;
+        b.onclick = function() { state.activeMonth = idx; persist(); render(); };
+        bar.appendChild(b);
+      });
+    }
+
+    function areaClassRow(area) {
+      const a = Number(area);
+      if (a === 140) return "area-140";
+      if (a === 145) return "area-145";
+      return "area-160";
+    }
+
+    function areaTagHtml(area) {
+      const a = Number(area);
+      if (a === 140) return '<span class="area-tag-140">140 م²</span>';
+      if (a === 145) return '<span class="area-tag-145">145 م²</span>';
+      return '<span class="area-tag-160">' + a + ' م²</span>';
+    }
+
+    function render() {
+      document.getElementById("metaLine").textContent =
+        "السنة: " + state.year + " • " + MONTHS[state.activeMonth] + " • 36 وحدة";
+
+      renderMonths();
+      const c = calcBalances(state.activeMonth);
+      const apts = Object.keys(c.aptMap).map(function(k) { return c.aptMap[k]; });
+
+      const dueTotal = apts.reduce(function(s, a) { return s + a.monthDue; }, 0);
+      const debtTotal = apts.reduce(function(s, a) { return s + a.currentDebt; }, 0);
+      const debtCount = apts.filter(function(a) { return a.currentDebt > 0; }).length;
+      const creditTotal = apts.reduce(function(s, a) { return s + a.currentCredit; }, 0);
+      const creditCount = apts.filter(function(a) { return a.currentCredit > 0; }).length;
+
+      document.getElementById("summaryBoxes").innerHTML =
+        '<div class="s-box c-teal"><div class="s-title">رصيد الصندوق الحالي</div><div class="s-num ' + (c.monthEndCash < 0 ? "txt-red" : "txt-green") + '">' + num(c.monthEndCash) + ' ج.م</div></div>' +
+        '<div class="s-box"><div class="s-title">الاشتراك المستحق (' + MONTHS[state.activeMonth] + ')</div><div class="s-num txt-blue">' + num(dueTotal) + ' ج.م</div></div>' +
+        '<div class="s-box c-green"><div class="s-title">المحصّل خلال الشهر</div><div class="s-num txt-green">' + num(c.monthCollected) + ' ج.م</div></div>' +
+        '<div class="s-box c-orange"><div class="s-title">مصروفات الشهر (' + MONTHS[state.activeMonth] + ')</div><div class="s-num txt-orange">' + num(c.monthExpenses) + ' ج.م</div></div>' +
+        '<div class="s-box c-red"><div class="s-title">إجمالي المتأخرات (' + debtCount + ' شقق)</div><div class="s-num txt-red">' + num(debtTotal) + ' ج.م</div></div>' +
+        '<div class="s-box c-purple"><div class="s-title">رصيد دائن / مقدم (' + creditCount + ' شقق)</div><div class="s-num" style="color:#6d28d9;">' + num(creditTotal) + ' ج.م</div></div>';
+
+      const sel = document.getElementById("txApt");
+      const prevSel = sel.value;
+      sel.innerHTML = apts.map(function(a) {
+        return '<option value="' + a.id + '">' + a.name + ' - ' + (a.owner || "") + ' (' + a.floor + ' / ' + a.area + ' م²)</option>';
+      }).join("");
+      if (prevSel) sel.value = prevSel;
+
+      const q = ((document.getElementById("searchBox") && document.getElementById("searchBox").value) || "").trim().toLowerCase();
+      const list = q
+        ? apts.filter(function(a) {
+            return [a.name, a.floor, a.area + " م²", a.owner, a.phone].join(" ").toLowerCase().indexOf(q) !== -1;
+          })
+        : apts;
+
+      document.getElementById("aptsRows").innerHTML = list.length
+        ? list.map(function(a) {
+            const net = a.currentCredit - a.currentDebt;
+            const paidOk = (a.monthPaid + a.monthCovered) >= a.monthDue && a.monthDue > 0;
+            const stBadge = paidOk
+              ? '<span class="badge-paid">مسدد</span>'
+              : '<span class="badge-unpaid">لم يسدد</span>';
+            const lateHtml = a.currentDebt > 0
+              ? '<span class="badge-late">متأخر: ' + num(a.currentDebt) + ' ج.م</span>'
+              : '0';
+            const netStr = net > 0 ? "+" + num(net) + " (دائن)" : num(net);
+            const netCls = net > 0 ? "txt-green" : (net < 0 ? "txt-red" : "");
+
+            return '<tr class="' + areaClassRow(a.area) + '">' +
+              '<td><strong>' + a.name + '</strong></td>' +
+              '<td>' + a.floor + '</td>' +
+              '<td>' + areaTagHtml(a.area) + '</td>' +
+              '<td>' + (a.owner || "-") + '</td>' +
+              '<td dir="ltr">' + (a.phone || "-") + '</td>' +
+              '<td>' + stBadge + '</td>' +
+              '<td class="txt-blue">' + num(a.fee) + ' ج.م</td>' +
+              '<td class="txt-green">' + num(a.currentCredit) + '</td>' +
+              '<td>' + num(a.monthPaid) + '</td>' +
+              '<td>' + lateHtml + '</td>' +
+              '<td class="' + netCls + '">' + netStr + '</td>' +
+              '<td class="no-print"><button type="button" class="b-blue mini" onclick="pickApt(' + a.id + ',' + Number(a.fee || 0) + ')">تحصيل</button></td>' +
+            '</tr>';
+          }).join("")
+        : '<tr><td colspan="12">لا توجد نتائج مطابقة</td></tr>';
+
+      const md = state.monthsData[state.activeMonth] || { transactions: [], expenses: [] };
+      document.getElementById("txRows").innerHTML = md.transactions.length
+        ? md.transactions.map(function(tx, i) {
+            const apt = c.aptMap[tx.aptId];
+            return '<tr>' +
+              '<td>' + (i + 1) + '</td>' +
+              '<td>' + (apt ? apt.name : tx.aptId) + '</td>' +
+              '<td>' + (apt ? (apt.owner || "-") : "-") + '</td>' +
+              '<td class="txt-green">' + num(tx.paidAmount) + ' ج.م</td>' +
+              '<td class="txt-blue">' + num(tx.creditDebtOffset) + ' ج.م</td>' +
+              '<td>' + (tx.note || "-") + '</td>' +
+              '<td class="btn-row no-print">' +
+                '<button type="button" class="b-orange mini" onclick="editTx(&quot;' + tx.id + '&quot;)">تعديل</button>' +
+                '<button type="button" class="b-red mini" onclick="delTx(&quot;' + tx.id + '&quot;)">حذف</button>' +
+              '</td>' +
+            '</tr>';
+          }).join("")
+        : '<tr><td colspan="7">لا توجد حركات تحصيل في ' + MONTHS[state.activeMonth] + '</td></tr>';
+
+      document.getElementById("expRows").innerHTML = md.expenses.length
+        ? md.expenses.map(function(exp, i) {
+            return '<tr>' +
+              '<td>' + (i + 1) + '</td>' +
+              '<td>' + exp.category + '</td>' +
+              '<td class="txt-orange">' + num(exp.amount) + ' ج.م</td>' +
+              '<td>' + (exp.note || "-") + '</td>' +
+              '<td class="btn-row no-print">' +
+                '<button type="button" class="b-orange mini" onclick="editExp(&quot;' + exp.id + '&quot;)">تعديل</button>' +
+                '<button type="button" class="b-red mini" onclick="delExp(&quot;' + exp.id + '&quot;)">حذف</button>' +
+              '</td>' +
+            '</tr>';
+          }).join("")
+        : '<tr><td colspan="5">لا توجد مصروفات مسجلة في ' + MONTHS[state.activeMonth] + '</td></tr>';
+
+      renderSettings();
+      renderClosing();
+    }
+
+    function pickApt(id, fee) {
+      document.getElementById("txApt").value = id;
+      document.getElementById("txPaid").value = fee || 0;
+      document.getElementById("txPaid").focus();
+    }
+
+    function saveTx(e) {
+      e.preventDefault();
+      const editId = document.getElementById("txEditId").value;
+      const aptId = Number(document.getElementById("txApt").value);
+      const paidAmount = Number(document.getElementById("txPaid").value || 0);
+      const creditDebtOffset = Number(document.getElementById("txCreditDebt").value || 0);
+      const note = document.getElementById("txNote").value.trim();
+
+      const arr = state.monthsData[state.activeMonth].transactions;
+      if (editId) {
+        const item = arr.find(function(x) { return x.id === editId; });
+        if (item) {
+          item.aptId = aptId;
+          item.paidAmount = paidAmount;
+          item.creditDebtOffset = creditDebtOffset;
+          item.note = note;
+        }
+      } else {
+        arr.push({ id: "tx_" + Date.now() + "_" + Math.floor(Math.random() * 1000), aptId: aptId, paidAmount: paidAmount, creditDebtOffset: creditDebtOffset, note: note });
+      }
+      clearTxForm();
+      persist();
+      render();
+    }
+
+    function editTx(id) {
+      const item = state.monthsData[state.activeMonth].transactions.find(function(x) { return x.id === id; });
+      if (!item) return;
+      document.getElementById("txEditId").value = item.id;
+      document.getElementById("txApt").value = item.aptId;
+      document.getElementById("txPaid").value = item.paidAmount;
+      document.getElementById("txCreditDebt").value = item.creditDebtOffset || 0;
+      document.getElementById("txNote").value = item.note || "";
+      document.getElementById("txSubmitBtn").textContent = "تحديث التحصيل";
+    }
+
+    function delTx(id) {
+      if (!confirm("حذف هذه الحركة وإعادة حساب الأرصدة؟")) return;
+      const md = state.monthsData[state.activeMonth];
+      md.transactions = md.transactions.filter(function(x) { return x.id !== id; });
+      persist();
+      render();
+    }
+
+    function clearTxForm() {
+      document.getElementById("txEditId").value = "";
+      document.getElementById("txPaid").value = "";
+      document.getElementById("txCreditDebt").value = "0";
+      document.getElementById("txNote").value = "";
+      document.getElementById("txSubmitBtn").textContent = "حفظ التحصيل";
+    }
+
+    function saveExp(e) {
+      e.preventDefault();
+      const editId = document.getElementById("expEditId").value;
+      const category = document.getElementById("expCat").value;
+      const amount = Number(document.getElementById("expAmt").value || 0);
+      const note = document.getElementById("expNote").value.trim();
+
+      const arr = state.monthsData[state.activeMonth].expenses;
+      if (editId) {
+        const item = arr.find(function(x) { return x.id === editId; });
+        if (item) {
+          item.category = category;
+          item.amount = amount;
+          item.note = note;
+        }
+      } else {
+        arr.push({ id: "exp_" + Date.now() + "_" + Math.floor(Math.random() * 1000), category: category, amount: amount, note: note });
+      }
+      clearExpForm();
+      persist();
+      render();
+    }
+
+    function editExp(id) {
+      const item = state.monthsData[state.activeMonth].expenses.find(function(x) { return x.id === id; });
+      if (!item) return;
+      document.getElementById("expEditId").value = item.id;
+      document.getElementById("expCat").value = item.category;
+      document.getElementById("expAmt").value = item.amount;
+      document.getElementById("expNote").value = item.note || "";
+    }
+
+    function delExp(id) {
+      if (!confirm("حذف هذا المصروف؟")) return;
+      const md = state.monthsData[state.activeMonth];
+      md.expenses = md.expenses.filter(function(x) { return x.id !== id; });
+      persist();
+      render();
+    }
+
+    function clearExpForm() {
+      document.getElementById("expEditId").value = "";
+      document.getElementById("expAmt").value = "";
+      document.getElementById("expNote").value = "";
+    }
+
+    function renderSettings() {
+      document.getElementById("setYear").value = state.year;
+      document.getElementById("setOpenCash").value = state.openingCash || 0;
+
+      document.getElementById("setRows").innerHTML = state.apartments.map(function(a) {
+        return '<tr class="' + areaClassRow(a.area) + '">' +
+          '<td><strong>' + a.name + '</strong></td>' +
+          '<td><input type="text" id="sFl_' + a.id + '" value="' + (a.floor || "") + '" /></td>' +
+          '<td><select id="sAr_' + a.id + '">' +
+            '<option value="140"' + (Number(a.area) === 140 ? " selected" : "") + '>140 م²</option>' +
+            '<option value="145"' + (Number(a.area) === 145 ? " selected" : "") + '>145 م²</option>' +
+            '<option value="160"' + (Number(a.area) === 160 ? " selected" : "") + '>160 م²</option>' +
+          '</select></td>' +
+          '<td><input type="text" id="sOw_' + a.id + '" value="' + (a.owner || "") + '" /></td>' +
+          '<td><input type="text" id="sPh_' + a.id + '" value="' + (a.phone || "") + '" /></td>' +
+          '<td><input type="number" id="sFe_' + a.id + '" value="' + Number(a.fee || 0) + '" min="0" step="0.01" /></td>' +
+          '<td><input type="number" id="sBa_' + a.id + '" value="' + Number(a.balance || 0) + '" step="0.01" /></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function applyBulk() {
+      const v = Number(document.getElementById("setBulkFee").value);
+      if (isNaN(v) || v < 0) return;
+      state.apartments.forEach(function(a) {
+        const el = document.getElementById("sFe_" + a.id);
+        if (el) el.value = v;
+      });
+    }
+
+    function saveSettings() {
+      state.year = Number(document.getElementById("setYear").value) || state.year;
+      state.openingCash = Number(document.getElementById("setOpenCash").value || 0);
+      state.apartments.forEach(function(a) {
+        a.floor = document.getElementById("sFl_" + a.id).value.trim() || a.floor;
+        a.area = Number(document.getElementById("sAr_" + a.id).value) || a.area;
+        a.owner = document.getElementById("sOw_" + a.id).value.trim();
+        a.phone = document.getElementById("sPh_" + a.id).value.trim();
+        a.fee = Number(document.getElementById("sFe_" + a.id).value || 0);
+        a.balance = Number(document.getElementById("sBa_" + a.id).value || 0);
+      });
+      persist();
+      render();
+      document.getElementById("setMsg").textContent = "تم حفظ وتطبيق الإعدادات بنجاح.";
+    }
+
+    function clearAll() {
+      if (!confirm("تحذير: سيتم حذف جميع بيانات التحصيل والمصروفات والإعدادات من هذا الجهاز. هل أنشأت نسخة احتياطية وتريد المتابعة؟")) return;
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      const yr = Number(document.getElementById("setYear") && document.getElementById("setYear").value) || 2026;
+      state = newState(yr, 0, null);
+      persist();
+      render();
+    }
+
+    function yearTotals() {
+      let col = 0, exp = 0;
+      for (let m = 0; m < 12; m++) {
+        const md = state.monthsData[m] || { transactions: [], expenses: [] };
+        col += md.transactions.reduce(function(s, t) { return s + Number(t.paidAmount || 0); }, 0);
+        exp += md.expenses.reduce(function(s, e) { return s + Number(e.amount || 0); }, 0);
+      }
+      return { col: col, exp: exp };
+    }
+
+    function renderClosing() {
+      const mc = calcBalances(state.activeMonth);
+      const yc = calcBalances(11);
+      const yt = yearTotals();
+
+      document.getElementById("closingBox").innerHTML =
+        '<h3>الحساب الختامي الشهري (' + MONTHS[state.activeMonth] + ' ' + state.year + ')</h3>' +
+        '<p>رصيد أول الشهر: <strong>' + num(mc.monthStartCash) + ' ج.م</strong> | ' +
+        'المحصّل: <strong class="txt-green">' + num(mc.monthCollected) + ' ج.م</strong> | ' +
+        'المصروفات: <strong class="txt-orange">' + num(mc.monthExpenses) + ' ج.م</strong> | ' +
+        'رصيد آخر الشهر: <strong class="txt-blue">' + num(mc.monthEndCash) + ' ج.م</strong></p>' +
+        '<hr/>' +
+        '<h3>الحساب الختامي السنوي (' + state.year + ')</h3>' +
+        '<p>رصيد افتتاح السنة: <strong>' + num(state.openingCash) + ' ج.م</strong> | ' +
+        'إجمالي المحصّل السنوي: <strong class="txt-green">' + num(yt.col) + ' ج.م</strong> | ' +
+        'إجمالي المصروفات السنوية: <strong class="txt-orange">' + num(yt.exp) + ' ج.م</strong> | ' +
+        'الرصيد الختامي آخر السنة: <strong class="txt-purple">' + num(yc.monthEndCash) + ' ج.م</strong></p>' +
+        '<button type="button" class="b-purple no-print" onclick="closeYear()">إغلاق السنة ' + state.year + ' وتصفير السنة الجديدة مع ترحيل الرصيد الباقي فقط</button>';
+    }
+
+    function exportPdf(kind) {
+      const isM = (kind === "monthly");
+      const mc = calcBalances(state.activeMonth);
+      const yc = calcBalances(11);
+      const yt = yearTotals();
+      const rowsApts = Object.keys(mc.aptMap).map(function(k) { return mc.aptMap[k]; });
+
+      const title = isM
+        ? "الملخص الشهري - اتحاد ملاك اليسر (" + MONTHS[state.activeMonth] + " " + state.year + ")"
+        : "الملخص السنوي - اتحاد ملاك اليسر (سنة " + state.year + ")";
+
+      const sumRows = isM
+        ? '<tr><td>رصيد أول الشهر</td><td>' + num(mc.monthStartCash) + ' ج.م</td></tr>' +
+          '<tr><td>المحصّل خلال الشهر</td><td>' + num(mc.monthCollected) + ' ج.م</td></tr>' +
+          '<tr><td>مصروفات الشهر</td><td>' + num(mc.monthExpenses) + ' ج.م</td></tr>' +
+          '<tr><td>رصيد آخر الشهر</td><td><strong>' + num(mc.monthEndCash) + ' ج.م</strong></td></tr>'
+        : '<tr><td>رصيد افتتاح السنة</td><td>' + num(state.openingCash) + ' ج.م</td></tr>' +
+          '<tr><td>إجمالي المحصّل السنوي</td><td>' + num(yt.col) + ' ج.م</td></tr>' +
+          '<tr><td>إجمالي المصروفات السنوية</td><td>' + num(yt.exp) + ' ج.م</td></tr>' +
+          '<tr><td>الرصيد الختامي آخر السنة</td><td><strong>' + num(yc.monthEndCash) + ' ج.م</strong></td></tr>';
+
+      const bodyApts = rowsApts.map(function(a) {
+        const net = a.currentCredit - a.currentDebt;
+        const st = isM
+          ? (((a.monthPaid + a.monthCovered) >= a.monthDue && a.monthDue > 0) ? "مسدد" : "لم يسدد")
+          : (a.currentDebt > 0 ? "متأخر" : (a.currentCredit > 0 ? "رصيد دائن" : "منتظم"));
+        return '<tr><td>' + a.name + '</td><td>' + a.floor + '</td><td>' + a.area + ' م²</td><td>' + (a.owner || "-") + '</td><td>' + st + '</td><td>' + num(a.currentCredit) + '</td><td>' + num(a.currentDebt) + '</td><td>' + num(net) + '</td></tr>';
+      }).join("");
+
+      const w = window.open("", "_blank", "width=950,height=700");
+      if (!w) { alert("يرجى السماح بالنوافذ المنبثقة لحفظ التقرير كـ PDF."); return; }
+      w.document.write(
+        '<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>' + title + '</title>' +
+        '<style>body{font-family:Tahoma,Arial,sans-serif;padding:22px;}h2{color:#102a43;border-bottom:2px solid #cbd5e1;padding-bottom:6px;}' +
+        'table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px;}th,td{border:1px solid #cbd5e1;padding:6px;text-align:center;}th{background:#1e293b;color:#fff;}</style></head><body>' +
+        '<h2>' + title + '</h2><table><thead><tr><th>البند</th><th>القيمة</th></tr></thead><tbody>' + sumRows + '</tbody></table>' +
+        '<h3>بيان الشقق (36 وحدة)</h3><table><thead><tr><th>الشقة</th><th>الدور</th><th>المساحة</th><th>صاحب الشقة</th><th>الحالة</th><th>رصيد دائن</th><th>المتأخرات</th><th>الرصيد الصافي</th></tr></thead><tbody>' + bodyApts + '</tbody></table>' +
+        '<script>window.onload=function(){window.print();};<\/script></body></html>'
+      );
+      w.document.close();
+    }
+
+    function closeYear() {
+      const nextY = Number(state.year) + 1;
+      if (!confirm("تصفير سجلات سنة " + nextY + " وترحيل الرصيد الصافي الباقي فقط لكل شقة وللصندوق؟")) return;
+      const dec = calcBalances(11);
+      const carried = Object.keys(dec.aptMap).map(function(k) {
+        const a = dec.aptMap[k];
+        return { id: a.id, name: a.name, floor: a.floor, area: a.area, owner: a.owner, phone: a.phone, fee: a.fee, balance: a.currentCredit - a.currentDebt };
+      });
+      state = newState(nextY, dec.monthEndCash, carried);
+      persist();
+      render();
+      alert("تم الترحيل إلى سنة " + nextY + " وتصفير السنة الجديدة.");
+    }
+
+    function openTab(name) {
+      ["dashboard", "expenses", "closing", "settings"].forEach(function(t) {
+        const el = document.getElementById("sec-" + t);
+        if (el) el.style.display = (t === name) ? "block" : "none";
+      });
+    }
+
+    render();
+
+    // Offline app shell: works after the first successful visit on HTTPS hosting.
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./service-worker.js").catch(function(err) {
+          console.warn("Service worker registration failed", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
