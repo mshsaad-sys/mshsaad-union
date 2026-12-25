@@ -1,10 +1,20 @@
 {
-  "name": "اتحاد ملاك اليسر - نظام الحسابات",
-  "short_name": "اتحاد اليسر",
+  "name": "إدارة العمارة - اتحاد ملاك اليسر",
+  "short_name": "إدارة العمارة",
+  "description": "نظام متكامل لإدارة حسابات العمارة والمدفوعات والمصروفات والمتأخرين مع مزامنة سحابية",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f1f5f9",
-  "theme_color": "#102a43",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0f2942",
   "lang": "ar",
-  "dir": "rtl"
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

@@ -2,1079 +2,858 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#102a43" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2942" />
+  <meta name="description" content="نظام متكامل لإدارة حسابات العمارة والمدفوعات والمصروفات والمتأخرين والأرصدة المقدمة مع مزامنة سحابية وتقارير PDF." />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>اتحاد ملاك اليسر - نظام الحسابات</title>
-  <style>
-    :root {
-      --navy: #102a43;
-      --blue: #1d4ed8;
-      --green: #15803d;
-      --red: #b91c1c;
-      --orange: #c2410c;
-      --purple: #6d28d9;
-      --teal: #0f766e;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-    }
-    * { box-sizing: border-box; font-family: Tahoma, "Segoe UI", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-
-    .top-banner {
-      background: linear-gradient(90deg, #102a43 0%, #1d4ed8 55%, #0f766e 100%);
-      color: #fff;
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .top-banner h1 { margin: 0; font-size: 20px; }
-    .top-sub { font-size: 12px; opacity: 0.92; margin-top: 4px; }
-
-    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button {
-      border: none;
-      border-radius: 7px;
-      padding: 8px 13px;
-      font-weight: bold;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-    button:hover { opacity: 0.92; }
-    .b-blue { background: var(--blue); color: #fff; }
-    .b-green { background: var(--green); color: #fff; }
-    .b-red { background: var(--red); color: #fff; }
-    .b-orange { background: var(--orange); color: #fff; }
-    .b-purple { background: var(--purple); color: #fff; }
-    .b-teal { background: var(--teal); color: #fff; }
-    .b-white { background: #fff; color: var(--navy); }
-
-    .wrap { max-width: 1420px; margin: 16px auto; padding: 0 12px; }
-
-    .nav-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: #fff;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .months-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .m-btn {
-      background: #e2e8f0;
-      color: var(--navy);
-      padding: 7px 12px;
-      border-radius: 7px;
-      font-size: 12px;
-    }
-    .m-btn.active { background: var(--purple); color: #fff; }
-
-    .summary-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .s-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-right: 6px solid var(--blue);
-      border-radius: 9px;
-      padding: 12px;
-    }
-    .s-box.c-green { border-right-color: var(--green); background: #f0fdf4; }
-    .s-box.c-orange { border-right-color: var(--orange); background: #fff7ed; }
-    .s-box.c-red { border-right-color: var(--red); background: #fef2f2; }
-    .s-box.c-purple { border-right-color: var(--purple); background: #f5f3ff; }
-    .s-box.c-teal { border-right-color: var(--teal); background: #f0fdfa; }
-    .s-title { font-size: 12px; color: #475569; font-weight: bold; margin-bottom: 5px; }
-    .s-num { font-size: 18px; font-weight: bold; }
-
-    .box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 15px;
-      margin-bottom: 14px;
-    }
-    .box-head {
-      padding: 8px 12px;
-      border-radius: 7px;
-      color: #fff;
-      font-size: 15px;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-    .h-blue { background: var(--blue); }
-    .h-green { background: var(--green); }
-    .h-orange { background: var(--orange); }
-    .h-purple { background: var(--purple); }
-    .h-teal { background: var(--teal); }
-
-    .fields {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; color: #334155; }
-    input, select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 13px;
-      background: #fff;
-    }
-
-    .tbl-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { border: 1px solid var(--border); padding: 7px; text-align: center; }
-    th { background: #1e293b; color: #fff; }
-
-    tr.area-140 td { background: #eff6ff; }
-    tr.area-145 td { background: #f5f3ff; }
-    tr.area-160 td { background: #ecfdf5; }
-
-    .area-tag-140 { background: #dbeafe; color: #1e40af; padding: 2px 7px; border-radius: 5px; font-weight: bold; }
-    .area-tag-145 { background: #ede9fe; color: #5b21b6; padding: 2px 7px; border-radius: 5px; font-weight: bold; }
-    .area-tag-160 { background: #d1fae5; color: #065f46; padding: 2px 7px; border-radius: 5px; font-weight: bold; }
-
-    .badge-unpaid {
-      background: #ffedd5;
-      color: var(--orange);
-      border: 1px solid #fdba74;
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-weight: bold;
-    }
-    .badge-paid {
-      background: #dcfce7;
-      color: var(--green);
-      border: 1px solid #86efac;
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-weight: bold;
-    }
-    .badge-late {
-      background: #fee2e2;
-      color: var(--red);
-      border: 1px solid #fca5a5;
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-weight: bold;
-    }
-    .txt-red { color: var(--red); font-weight: bold; }
-    .txt-green { color: var(--green); font-weight: bold; }
-    .txt-orange { color: var(--orange); font-weight: bold; }
-    .txt-blue { color: var(--blue); font-weight: bold; }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-    .mini { padding: 4px 8px; font-size: 11px; }
-    .search-line { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
-    .search-line input { max-width: 340px; }
-    .msg-ok { color: var(--green); font-weight: bold; font-size: 12.5px; margin-top: 8px; }
-
-    @media print {
-      .top-banner, .nav-strip, .months-strip, #collectionForm, #expenseForm, .no-print { display: none !important; }
-      body { background: #fff; }
-      .box { border: none; padding: 0; }
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>إدارة العمارة - اتحاد ملاك اليسر</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div id="authGate" style="position:fixed;inset:0;z-index:99999;background:#f1f5f9;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Tahoma,Arial,sans-serif">
-    <div style="background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:24px;max-width:430px;width:100%;box-shadow:0 10px 30px #0f172a18;text-align:center">
-      <h2 style="color:#102a43;margin-top:0">اتحاد ملاك اليسر</h2>
-      <p id="authMessage">سجّل الدخول بالبريد الإلكتروني للوصول إلى الحسابات ومزامنتها.</p>
-      <input id="authEmail" type="email" value="mshsaad@gmail.com" readonly style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:8px;text-align:center;direction:ltr;margin:8px 0" />
-      <button id="sendOtpBtn" type="button" onclick="sendLoginLink()" style="width:100%;padding:12px;background:#1d4ed8;color:white;border:0;border-radius:8px;font-size:16px">إرسال رابط الدخول إلى بريدي</button>
-      <button id="signOutBtn" type="button" onclick="signOutApp()" style="display:none;margin-top:10px;padding:9px 16px">تسجيل الخروج</button>
-      <p style="font-size:12px;color:#64748b">يلزم إعداد قاعدة البيانات وسياسات الحماية مرة واحدة قبل أول استخدام.</p>
+
+  <!-- ======================= شاشة تسجيل الدخول السحابي ======================= -->
+  <div id="authGate" class="auth-gate hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <img src="./icons/icon.svg" alt="شعار إدارة العمارة" class="auth-logo" />
+      <h1 id="authTitle">إدارة العمارة</h1>
+      <p class="auth-sub">سجّل الدخول لمزامنة البيانات سحابياً بين الموبايل والكمبيوتر عبر Supabase</p>
+
+      <div class="field" style="text-align:right; margin-bottom:12px;">
+        <label for="authEmailDisplay">البريد الإلكتروني المعتمد</label>
+        <input type="email" id="authEmailDisplay" value="mshsaad@gmail.com" readonly />
+      </div>
+
+      <button type="button" id="sendOtpBtn" class="btn btn-teal btn-block" onclick="sendLoginLink()">
+        إرسال رابط الدخول إلى بريدي
+      </button>
+
+      <div id="authMessage" class="auth-msg">اضغط لإرسال رابط دخول آمن إلى بريدك الإلكتروني.</div>
+
+      <div class="auth-divider">أو</div>
+
+      <button type="button" class="btn btn-ghost btn-block" onclick="enterLocalMode()">
+        الدخول بالوضع المحلي (بدون مزامنة مؤقتاً)
+      </button>
+      <p style="font-size:11.5px; color:var(--muted); margin-top:10px; line-height:1.6;">
+        البيانات تُحفظ محلياً في جهازك دائماً، وتُزامن تلقائياً مع قاعدة البيانات فور تسجيل الدخول.
+      </p>
     </div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <div class="top-banner">
-    <div>
-      <h1>اتحاد ملاك اليسر • نظام الحسابات</h1>
-      <div class="top-sub" id="metaLine">السنة: 2026 • يناير • 36 وحدة</div>
-    </div>
-    <div class="top-actions">
-      <button type="button" class="b-white" onclick="openTab('settings')">الإعدادات</button>
-      <button type="button" class="b-white" onclick="openTab('closing')">الختامي و PDF</button>
-      <button type="button" class="b-white" onclick="exportBackup()">نسخة احتياطية</button>
-      <button type="button" class="b-white" onclick="document.getElementById('restoreFile').click()">استعادة نسخة</button>
-      <input id="restoreFile" type="file" accept="application/json,.json" hidden onchange="restoreBackup(event)" />
-      <button type="button" class="b-red" onclick="clearAll()">تفريغ كل الحقول والمدخلات</button>
-    </div>
-  </div>
 
-  <div class="wrap">
-    <div class="nav-strip">
-      <button type="button" class="b-blue" onclick="openTab('dashboard')">كشف الشقق والتحصيل</button>
-      <button type="button" class="b-orange" onclick="openTab('expenses')">المصروفات</button>
-      <button type="button" class="b-purple" onclick="openTab('closing')">الحساب الختامي (شهري / سنوي / PDF)</button>
-      <button type="button" class="b-teal" onclick="openTab('settings')">صفحة الإعدادات</button>
-    </div>
+  <!-- ======================= الهيكل الرئيسي للتطبيق ======================= -->
+  <div class="app-shell">
 
-    <div class="months-strip" id="monthsBar"></div>
-    <div class="summary-row" id="summaryBoxes"></div>
-
-    <div id="sec-dashboard" class="box">
-      <div class="box-head h-blue">تسجيل / تعديل تحصيل شقة وخصم الرصيد الدائن</div>
-      <form id="collectionForm" onsubmit="saveTx(event)">
-        <input type="hidden" id="txEditId" value="" />
-        <div class="fields">
-          <div>
-            <label for="txApt">الشقة</label>
-            <select id="txApt"></select>
-          </div>
-          <div>
-            <label for="txPaid">المبلغ المدفوع (ج.م)</label>
-            <input type="number" id="txPaid" min="0" step="0.01" required />
-          </div>
-          <div>
-            <label for="txCreditDebt">رصيد دائن من أصل الدين (ج.م)</label>
-            <input type="number" id="txCreditDebt" min="0" step="0.01" value="0" />
-          </div>
-          <div>
-            <label for="txNote">ملاحظة</label>
-            <input type="text" id="txNote" placeholder="مثال: سداد مقدم / تسوية أصل دين" />
-          </div>
+    <!-- الشريط الجانبي (كمبيوتر) -->
+    <aside class="sidebar" aria-label="القائمة الرئيسية">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="شعار" />
+        <div class="brand-text">
+          <strong id="brandNameSide">اتحاد ملاك اليسر</strong>
+          <span>نظام إدارة وحسابات العمارة</span>
         </div>
-        <div class="btn-row" style="justify-content:flex-start;">
-          <button type="submit" class="b-green" id="txSubmitBtn">حفظ التحصيل</button>
-          <button type="button" class="b-red" onclick="clearTxForm()">تفريغ الحقول</button>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <button type="button" class="nav-item on" data-page="home" onclick="go('home')">
+          <span class="ico">📊</span><span>لوحة التحكم</span>
+        </button>
+        <button type="button" class="nav-item" data-page="apts" onclick="go('apts')">
+          <span class="ico">🏢</span><span>الشقق (1–36)</span>
+        </button>
+        <button type="button" class="nav-item" data-page="pays" onclick="go('pays')">
+          <span class="ico">💰</span><span>المدفوعات</span>
+        </button>
+        <button type="button" class="nav-item" data-page="exps" onclick="go('exps')">
+          <span class="ico">📤</span><span>المصروفات</span>
+        </button>
+        <button type="button" class="nav-item" data-page="arrs" onclick="go('arrs')">
+          <span class="ico">🚨</span><span>المتأخرون</span>
+          <span class="pill-badge" id="lateBadgeSide" style="display:none;">0</span>
+        </button>
+        <button type="button" class="nav-item" data-page="reps" onclick="go('reps')">
+          <span class="ico">📈</span><span>التقارير والـ PDF</span>
+        </button>
+        <button type="button" class="nav-item" data-page="setg" onclick="go('setg')">
+          <span class="ico">⚙️</span><span>الإعدادات والنسخ</span>
+        </button>
+      </nav>
+
+      <div class="side-footer">
+        <button type="button" class="sync-indicator" onclick="go('setg')" title="إدارة المزامنة">
+          <span class="sync-dot local" id="syncDotSide"></span>
+          <span id="syncTextSide">الوضع المحلي</span>
+        </button>
+        <button type="button" id="sideAuthBtn" class="btn btn-outline-dark btn-sm btn-block" onclick="handleAuthButton()">
+          تسجيل الدخول السحابي
+        </button>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-area">
+
+      <!-- الشريط العلوي -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <img src="./icons/icon.svg" alt="شعار" class="mobile-brand-icon" />
+          <h2 id="pageTitle">لوحة التحكم</h2>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="month-stepper" aria-label="اختيار الشهر النشط">
+            <button type="button" title="الشهر السابق" onclick="stepActiveMonth(-1)">›</button>
+            <input type="month" id="globalMonth" onchange="setActiveMonth(this.value)" />
+            <button type="button" title="الشهر التالي" onclick="stepActiveMonth(1)">‹</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm hide-xs" onclick="manualSync()" title="مزامنة الآن">
+            🔄 <span class="hide-xs">مزامنة</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- شريط تنبيهات المزامنة أو إعداد SQL -->
+        <div id="globalBanner" class="banner hidden" role="status">
+          <span id="globalBannerText"></span>
+          <div id="globalBannerActions" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+
+        <!-- ==================== 1. لوحة التحكم ==================== -->
+        <section id="page-home" class="page on">
+          <div class="quick-actions">
+            <button type="button" class="btn btn-teal" onclick="openPayModal()">＋ تسجيل دفعة</button>
+            <button type="button" class="btn btn-amber" onclick="openExpModal()">＋ تسجيل مصروف</button>
+            <button type="button" class="btn btn-primary" onclick="printMonthlySummary()">🖨️ طباعة ملخص الشهر PDF</button>
+            <button type="button" class="btn btn-ghost" onclick="go('arrs')">🚨 عرض المتأخرين</button>
+          </div>
+
+          <div class="kpi-grid" id="homeKpis"></div>
+
+          <div class="formula-note" id="homeAccountingNote"></div>
+
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <div>
+                  <h3>الدخل مقابل المصروفات</h3>
+                  <span class="sub">آخر 6 أشهر حتى الشهر المختار</span>
+                </div>
+              </div>
+              <div id="chartIncomeExp" class="chart-box"></div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <div>
+                  <h3>توزيع مصروفات الشهر</h3>
+                  <span class="sub" id="chartExpSub"></span>
+                </div>
+              </div>
+              <div id="chartExpCats" class="chart-box"></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <div>
+                  <h3>أبرز الشقق المتأخرة</h3>
+                  <span class="sub">أعلى 5 مديونيات حتى هذا الشهر</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="go('arrs')">الكل</button>
+              </div>
+              <div id="homeTopLate"></div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <div>
+                  <h3>أحدث التحصيلات المسجلة</h3>
+                  <span class="sub">في الشهر المختار</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="go('pays')">الكل</button>
+              </div>
+              <div id="homeRecentPays"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. الشقق ==================== -->
+        <section id="page-apts" class="page">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="field grow">
+                  <label for="aptSearch">بحث (رقم / اسم المالك / هاتف)</label>
+                  <input type="search" id="aptSearch" placeholder="ابحث مثلاً: 12 أو أحمد..." oninput="renderApts()" />
+                </div>
+                <div class="field">
+                  <label for="aptFilterFloor">الدور</label>
+                  <select id="aptFilterFloor" onchange="renderApts()"></select>
+                </div>
+                <div class="field">
+                  <label for="aptFilterStatus">الحالة</label>
+                  <select id="aptFilterStatus" onchange="renderApts()">
+                    <option value="all">الكل</option>
+                    <option value="resident">مقيم</option>
+                    <option value="nonresident">غير مقيم</option>
+                    <option value="late">متأخر (مديون)</option>
+                    <option value="advance">مقدم (دائن)</option>
+                    <option value="settled">مسدد</option>
+                    <option value="inactive">معفي / موقوف</option>
+                  </select>
+                </div>
+              </div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn btn-teal" onclick="openAptModal()">＋ إضافة شقة</button>
+                <button type="button" class="btn btn-ghost" onclick="openBulkModal()">✏️ تحديث جماعي</button>
+              </div>
+            </div>
+            <div id="aptsSummaryBar" class="summary-strip cols-4" style="margin-bottom:0;"></div>
+          </div>
+
+          <div class="table-wrap responsive-cards">
+            <table>
+              <thead>
+                <tr>
+                  <th>الشقة / صاحب الشقة</th>
+                  <th>الدور</th>
+                  <th>المساحة</th>
+                  <th>الاشتراك الأساسي</th>
+                  <th>الإشغال</th>
+                  <th>الفعلية</th>
+                  <th>رصيد أول المدة</th>
+                  <th>الرصيد الحالي</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="aptsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== 3. المدفوعات ==================== -->
+        <section id="page-pays" class="page">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="field grow">
+                  <label for="paySearch">بحث (رقم شقة / مالك / إيصال / ملاحظة)</label>
+                  <input type="search" id="paySearch" placeholder="ابحث في مدفوعات الشهر..." oninput="renderPays()" />
+                </div>
+                <div class="field">
+                  <label for="payFilterApt">الشقة</label>
+                  <select id="payFilterApt" onchange="renderPays()"></select>
+                </div>
+                <div class="field">
+                  <label for="payFilterMethod">الطريقة</label>
+                  <select id="payFilterMethod" onchange="renderPays()">
+                    <option value="all">الكل</option>
+                    <option value="cash">نقدي (كاش)</option>
+                    <option value="instapay">إنستاباي</option>
+                    <option value="bank">تحويل بنكي</option>
+                    <option value="vodafone">محفظة إلكترونية</option>
+                    <option value="other">أخرى</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="payScope">النطاق</label>
+                  <select id="payScope" onchange="renderPays()">
+                    <option value="month">الشهر المختار فقط</option>
+                    <option value="all">كل الشهور</option>
+                  </select>
+                </div>
+              </div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn btn-teal" onclick="openPayModal()">＋ إضافة دفعة</button>
+                <button type="button" class="btn btn-primary" onclick="printMonthlySummary()">🖨️ ملخص الشهر PDF</button>
+              </div>
+            </div>
+            <div id="paysSummaryBar" class="summary-strip" style="margin-bottom:0;"></div>
+          </div>
+
+          <div class="table-wrap responsive-cards">
+            <table>
+              <thead>
+                <tr>
+                  <th>الشقة / صاحب الشقة</th>
+                  <th>شهر المحاسبة</th>
+                  <th>تاريخ الدفع</th>
+                  <th>المبلغ المدفوع</th>
+                  <th>طريقة الدفع</th>
+                  <th>رقم الإيصال</th>
+                  <th>ملاحظة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="paysBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== 4. المصروفات ==================== -->
+        <section id="page-exps" class="page">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="field grow">
+                  <label for="expSearch">بحث (ملاحظة / رقم فاتورة)</label>
+                  <input type="search" id="expSearch" placeholder="ابحث في المصروفات..." oninput="renderExps()" />
+                </div>
+                <div class="field">
+                  <label for="expFilterCat">الفئة</label>
+                  <select id="expFilterCat" onchange="renderExps()"></select>
+                </div>
+                <div class="field">
+                  <label for="expScope">النطاق</label>
+                  <select id="expScope" onchange="renderExps()">
+                    <option value="month">الشهر المختار فقط</option>
+                    <option value="all">كل الشهور</option>
+                  </select>
+                </div>
+              </div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn btn-amber" onclick="openExpModal()">＋ إضافة مصروف</button>
+                <button type="button" class="btn btn-ghost" onclick="openCatsModal()">🏷️ إدارة الفئات</button>
+              </div>
+            </div>
+            <div id="expsSummaryBar" class="summary-strip" style="margin-bottom:0;"></div>
+          </div>
+
+          <div class="table-wrap responsive-cards">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>شهر المحاسبة</th>
+                  <th>التاريخ</th>
+                  <th>الفئة</th>
+                  <th>المبلغ</th>
+                  <th>رقم الإيصال</th>
+                  <th>ملاحظة / بيان</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="expsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== 5. المتأخرون ==================== -->
+        <section id="page-arrs" class="page">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="field grow">
+                  <label for="arrSearch">بحث (رقم شقة / اسم المالك / هاتف)</label>
+                  <input type="search" id="arrSearch" placeholder="ابحث في المتأخرين..." oninput="renderArrs()" />
+                </div>
+                <div class="field">
+                  <label for="arrSort">الترتيب</label>
+                  <select id="arrSort" onchange="renderArrs()">
+                    <option value="debt_desc">الأعلى مديونية أولاً</option>
+                    <option value="apt_asc">حسب رقم الشقة</option>
+                  </select>
+                </div>
+              </div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn btn-red" onclick="printArrearsReport()">🖨️ طباعة كشف المتأخرين PDF</button>
+                <button type="button" class="btn btn-ghost" onclick="exportArrearsCsv()">📊 تصدير Excel</button>
+              </div>
+            </div>
+            <div id="arrsSummaryBar" class="summary-strip" style="margin-bottom:0;"></div>
+          </div>
+
+          <div class="table-wrap responsive-cards">
+            <table>
+              <thead>
+                <tr>
+                  <th>الشقة / صاحب الشقة</th>
+                  <th>الدور / المساحة</th>
+                  <th>الإشغال</th>
+                  <th>الاشتراك الفعلي</th>
+                  <th>المدفوع هذا الشهر</th>
+                  <th>شهور التأخر</th>
+                  <th>إجمالي المديونية</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="arrsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== 6. التقارير والـ PDF ==================== -->
+        <section id="page-reps" class="page">
+          <div class="card">
+            <div class="toolbar" style="margin-bottom:10px;">
+              <div class="rep-tabs" style="margin-bottom:0;">
+                <button type="button" id="repTabMonthly" class="on" onclick="switchReportTab('monthly')">📅 ملخص الشهر</button>
+                <button type="button" id="repTabYearly" onclick="switchReportTab('yearly')">📊 الملخص السنوي</button>
+              </div>
+
+              <div class="toolbar-actions">
+                <div class="field" id="repYearWrap" style="display:none; min-width:105px;">
+                  <input type="number" id="repYear" min="2020" max="2040" onchange="renderReps()" />
+                </div>
+                <button type="button" class="btn btn-primary" id="repPrintBtn" onclick="printCurrentReport()">🖨️ طباعة / حفظ PDF</button>
+                <button type="button" class="btn btn-green" onclick="exportCurrentReportCsv()">📊 تصدير Excel (CSV)</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="repMonthlyView"></div>
+          <div id="repYearlyView" style="display:none;"></div>
+        </section>
+
+        <!-- ==================== 7. الإعدادات والنسخ الاحتياطي ==================== -->
+        <section id="page-setg" class="page">
+
+          <!-- حالة الربط السحابي -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>☁️ الربط السحابي والمزامنة (Supabase)</h3>
+                <span class="sub">حفظ صفّي علائقي يمنع تعارض التعديلات بين الموبايل والكمبيوتر</span>
+              </div>
+              <span id="cloudStatusBadge" class="badge b-blue">الوضع المحلي</span>
+            </div>
+            <div id="cloudStatusDetails" style="font-size:13.5px; color:var(--slate); line-height:1.8; margin-bottom:12px;"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" id="setgLoginBtn" class="btn btn-teal" onclick="handleAuthButton()">تسجيل الدخول بالبريد (OTP)</button>
+              <button type="button" id="setgSyncBtn" class="btn btn-primary" onclick="manualSync()">🔄 مزامنة الآن</button>
+              <button type="button" id="setgPullLegacyBtn" class="btn btn-ghost" onclick="importFromLegacyCloud()" style="display:none;">
+                📥 استيراد من union_state القديم (قراءة فقط)
+              </button>
+            </div>
+          </div>
+
+          <!-- إعدادات العمارة -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>🏢 إعدادات العمارة والاشتراكات الافتراضية</h3>
+                <span class="sub">التعديل هنا يُحفظ فوراً ويُحدّث جميع الحسابات</span>
+              </div>
+            </div>
+            <form id="settingsForm" onsubmit="saveSettingsForm(event)">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="setBuildingName">اسم العمارة / الاتحاد</label>
+                  <input type="text" id="setBuildingName" required />
+                </div>
+                <div class="field">
+                  <label for="setStartMonth">شهر بدء المحاسبة الموحّد</label>
+                  <input type="month" id="setStartMonth" required />
+                  <span class="hint">تُحسب الاستحقاقات لكل الشقق اعتباراً من هذا الشهر.</span>
+                </div>
+                <div class="field">
+                  <label for="setOpeningCash">رصيد الخزنة الافتتاحي (قبل شهر البدء)</label>
+                  <input type="number" id="setOpeningCash" step="0.01" />
+                  <span class="hint">المبلغ النقدي الموجود فعلياً قبل بدء السجلات.</span>
+                </div>
+                <div class="field">
+                  <label for="setCurrency">العملة</label>
+                  <input type="text" id="setCurrency" maxlength="10" />
+                </div>
+                <div class="field">
+                  <label for="setFee140">اشتراك مساحة 140 م²</label>
+                  <input type="number" id="setFee140" min="0" step="0.01" />
+                </div>
+                <div class="field">
+                  <label for="setFee145">اشتراك مساحة 145 م²</label>
+                  <input type="number" id="setFee145" min="0" step="0.01" />
+                </div>
+                <div class="field">
+                  <label for="setFee160">اشتراك مساحة 160 م²</label>
+                  <input type="number" id="setFee160" min="0" step="0.01" />
+                </div>
+                <div class="field">
+                  <label for="setDiscount">خصم الشقة غير المقيمة</label>
+                  <input type="number" id="setDiscount" min="0" step="0.01" />
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+                <button type="submit" class="btn btn-green">💾 حفظ الإعدادات فقط</button>
+                <button type="button" class="btn btn-amber" onclick="applySettingsToAllApts()">✅ حفظ وتطبيق القيم والخصم على كل الشقق</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- النسخ الاحتياطي والاستعادة -->
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <div>
+                  <h3>💾 نسخ احتياطي (JSON / Excel)</h3>
+                  <span class="sub">احتفظ بنسخة دورية على جهازك</span>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-green" onclick="exportJsonBackup()">⬇️ تنزيل نسخة JSON كاملة</button>
+                <button type="button" class="btn btn-primary" onclick="exportFullCsv()">📊 تصدير كل الشقق CSV</button>
+              </div>
+              <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+              <div class="field">
+                <label for="importJsonInput">استعادة من ملف JSON (يدعم النسخة الجديدة وbldg_v2 وunion_state القديم)</label>
+                <input type="file" id="importJsonInput" accept=".json,application/json" />
+              </div>
+              <button type="button" class="btn btn-amber" style="margin-top:8px;" onclick="importJsonBackup()">⬆️ استعادة / استيراد الملف</button>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <div>
+                  <h3>⚠️ منطقة الإجراءات الحساسة</h3>
+                  <span class="sub">تُطلب رسالة تأكيد مزدوجة قبل التنفيذ</span>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:10px;">
+                <label for="regenFloors">عدد الأدوار عند إعادة التوليد (3 شقق بكل دور بترقيم متسلسل)</label>
+                <input type="number" id="regenFloors" min="1" max="50" value="12" />
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-outline-red" onclick="confirmRegenerateApts()">🔄 إعادة توليد الشقق (يمسح كل السجلات)</button>
+                <button type="button" class="btn btn-red" onclick="confirmClearTransactions()">🗑️ مسح المدفوعات والمصروفات فقط</button>
+              </div>
+              <p style="font-size:12px; color:var(--muted); margin-top:12px; line-height:1.7;">
+                لتثبيت التطبيق على الموبايل:<br />
+                • أندرويد (Chrome): القائمة ⋮ ← «تثبيت التطبيق».<br />
+                • آيفون (Safari): مشاركة ← «إضافة إلى الشاشة الرئيسية».
+              </p>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================= شريط التنقل السفلي (موبايل) ======================= -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="التنقل السريع">
+    <button type="button" class="on" data-page="home" onclick="go('home')">
+      <span class="ico">📊</span><span>الرئيسية</span>
+    </button>
+    <button type="button" data-page="apts" onclick="go('apts')">
+      <span class="ico">🏢</span><span>الشقق</span>
+    </button>
+    <button type="button" data-page="pays" onclick="go('pays')">
+      <span class="ico">💰</span><span>مدفوعات</span>
+    </button>
+    <button type="button" data-page="arrs" onclick="go('arrs')">
+      <span class="ico">🚨</span><span>متأخرون</span>
+      <span class="dot-count" id="lateBadgeMobile" style="display:none;">0</span>
+    </button>
+    <button type="button" data-page="more" onclick="openMoreMenu()">
+      <span class="ico">☰</span><span>المزيد</span>
+    </button>
+  </nav>
+
+  <!-- ======================= النوافذ المنبثقة (Modals) ======================= -->
+
+  <!-- Modal: إضافة / تعديل شقة -->
+  <div id="aptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aptModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="aptModalTitle">تعديل شقة</h3>
+        <button type="button" class="modal-close" onclick="closeModal('aptModal')" aria-label="إغلاق">×</button>
+      </div>
+      <form id="aptForm" onsubmit="saveAptForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="aptEditId" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="aptNumber">رقم الشقة *</label>
+              <input type="number" id="aptNumber" min="1" required />
+            </div>
+            <div class="field">
+              <label for="aptFloor">الدور *</label>
+              <input type="number" id="aptFloor" min="1" required />
+            </div>
+            <div class="field">
+              <label for="aptArea">المساحة (م²) *</label>
+              <select id="aptArea" onchange="onAptAreaChange()">
+                <option value="140">140 م²</option>
+                <option value="145">145 م²</option>
+                <option value="160">160 م²</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="aptBaseFee">الاشتراك الشهري الأساسي *</label>
+              <input type="number" id="aptBaseFee" min="0" step="0.01" required oninput="updateAptEffectivePreview()" />
+            </div>
+            <div class="field">
+              <label for="aptResident">حالة الإشغال</label>
+              <select id="aptResident" onchange="updateAptEffectivePreview()">
+                <option value="1">مقيم</option>
+                <option value="0">غير مقيم (يطبق الخصم)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="aptDiscount">خصم غير المقيم</label>
+              <input type="number" id="aptDiscount" min="0" step="0.01" oninput="updateAptEffectivePreview()" />
+            </div>
+            <div class="field">
+              <label for="aptOwner">اسم صاحب الشقة / المالك</label>
+              <input type="text" id="aptOwner" placeholder="الاسم الكامل للمالك" />
+            </div>
+            <div class="field">
+              <label for="aptPhone">رقم الهاتف (لواتساب والتذكير)</label>
+              <input type="tel" id="aptPhone" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right;" />
+            </div>
+            <div class="field">
+              <label for="aptOpeningBal">رصيد افتتاحي قبل شهر البدء</label>
+              <input type="number" id="aptOpeningBal" step="0.01" value="0" />
+              <span class="hint">موجب (+) = مقدم دائن | سالب (−) = مديونية سابقة</span>
+            </div>
+            <div class="field">
+              <label for="aptActive">حالة التحصيل</label>
+              <select id="aptActive" onchange="updateAptEffectivePreview()">
+                <option value="1">فعّالة (يُحتسب لها اشتراك شهري)</option>
+                <option value="0">معفاة / موقوفة مؤقتاً (اشتراك = 0)</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label for="aptNotes">ملاحظات</label>
+              <textarea id="aptNotes" placeholder="أي ملاحظات إضافية حول الشقة..."></textarea>
+            </div>
+          </div>
+          <div class="live-preview-box" id="aptEffPreview"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('aptModal')">إلغاء</button>
+          <button type="submit" class="btn btn-teal">💾 حفظ الشقة</button>
         </div>
       </form>
-
-      <div class="box-head h-green" style="margin-top:18px;">كشف حالة الشقق والمتأخرات (36 وحدة • 3 شقق لكل دور)</div>
-      <div class="search-line no-print">
-        <input type="text" id="searchBox" oninput="render()" placeholder="بحث باسم المالك، رقم الشقة، الدور، أو المساحة..." />
-        <button type="button" class="b-blue mini" onclick="document.getElementById('searchBox').value=''; render();">مسح البحث</button>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>الشقة</th>
-              <th>الدور</th>
-              <th>المساحة</th>
-              <th>اسم صاحب الشقة</th>
-              <th>رقم الموبايل</th>
-              <th>حالة السداد</th>
-              <th>الاشتراك</th>
-              <th>رصيد دائن (مقدم)</th>
-              <th>مدفوع الشهر</th>
-              <th>المتأخرات</th>
-              <th>الرصيد الصافي</th>
-              <th class="no-print">إجراء</th>
-            </tr>
-          </thead>
-          <tbody id="aptsRows"></tbody>
-        </table>
-      </div>
-
-      <div class="box-head h-purple" style="margin-top:18px;">سجل حركات التحصيل للشهر المحدد (تعديل / حذف)</div>
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>الشقة</th>
-              <th>صاحب الشقة</th>
-              <th>المدفوع</th>
-              <th>رصيد دائن من أصل الدين</th>
-              <th>ملاحظة</th>
-              <th class="no-print">تحكم</th>
-            </tr>
-          </thead>
-          <tbody id="txRows"></tbody>
-        </table>
-      </div>
     </div>
-
-    <div id="sec-expenses" class="box" style="display:none;">
-      <div class="box-head h-orange">تسجيل / تعديل مصروفات الشهر</div>
-      <form id="expenseForm" onsubmit="saveExp(event)">
-        <input type="hidden" id="expEditId" value="" />
-        <div class="fields">
-          <div>
-            <label for="expCat">بند المصروف</label>
-            <select id="expCat">
-              <option value="صيانة الأسانسير">صيانة الأسانسير</option>
-              <option value="أجر البواب">أجر البواب</option>
-              <option value="شحن كهرباء">شحن كهرباء</option>
-              <option value="صيانة عامة">صيانة عامة</option>
-              <option value="طوارئ">طوارئ</option>
-              <option value="مصاريف أخرى">مصاريف أخرى</option>
-            </select>
-          </div>
-          <div>
-            <label for="expAmt">المبلغ (ج.م)</label>
-            <input type="number" id="expAmt" min="0" step="0.01" required />
-          </div>
-          <div>
-            <label for="expNote">ملاحظة</label>
-            <input type="text" id="expNote" placeholder="تفاصيل المصروف" />
-          </div>
-        </div>
-        <div class="btn-row" style="justify-content:flex-start;">
-          <button type="submit" class="b-orange">حفظ المصروف</button>
-          <button type="button" class="b-red" onclick="clearExpForm()">تفريغ الحقول</button>
-        </div>
-      </form>
-
-      <div class="box-head h-teal" style="margin-top:18px;">مصروفات الشهر المسجلة</div>
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>البند</th>
-              <th>المبلغ</th>
-              <th>ملاحظة</th>
-              <th class="no-print">تحكم</th>
-            </tr>
-          </thead>
-          <tbody id="expRows"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="sec-closing" class="box" style="display:none;">
-      <div class="box-head h-purple">الحساب الختامي الشهري والسنوي وتصدير PDF</div>
-      <div class="btn-row no-print" style="justify-content:flex-start; margin-bottom:12px;">
-        <button type="button" class="b-blue" onclick="exportPdf('monthly')">تصدير الملخص الشهري إلى PDF</button>
-        <button type="button" class="b-green" onclick="exportPdf('annual')">تصدير الملخص السنوي إلى PDF</button>
-      </div>
-      <div id="closingBox"></div>
-    </div>
-
-    <div id="sec-settings" class="box" style="display:none;">
-      <div class="box-head h-teal">صفحة الإعدادات (تحديد السنة، الاشتراك، وبيانات الشقق)</div>
-      <div class="fields">
-        <div>
-          <label for="setYear">تحديد السنة</label>
-          <input type="number" id="setYear" min="2020" max="2099" step="1" />
-        </div>
-        <div>
-          <label for="setOpenCash">رصيد افتتاح الصندوق للسنة (ج.م)</label>
-          <input type="number" id="setOpenCash" step="0.01" />
-        </div>
-        <div>
-          <label for="setBulkFee">تطبيق اشتراك موحد على الشقق</label>
-          <div style="display:flex; gap:6px;">
-            <input type="number" id="setBulkFee" placeholder="مثال: 700" min="0" step="0.01" />
-            <button type="button" class="b-blue" onclick="applyBulk()">تطبيق</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="tbl-wrap" style="margin-top:12px;">
-        <table>
-          <thead>
-            <tr>
-              <th>الشقة</th>
-              <th>الدور</th>
-              <th>المساحة (م²)</th>
-              <th>اسم صاحب الشقة</th>
-              <th>رقم الموبايل</th>
-              <th>الاشتراك (ج.م)</th>
-              <th>رصيد افتتاحي / دائن (ج.م)</th>
-            </tr>
-          </thead>
-          <tbody id="setRows"></tbody>
-        </table>
-      </div>
-
-      <div class="btn-row" style="justify-content:flex-start; margin-top:12px;">
-        <button type="button" class="b-green" onclick="saveSettings()">حفظ وتطبيق الإعدادات</button>
-        <button type="button" class="b-red" onclick="clearAll()">تفريغ كل الحقول والمدخلات</button>
-      </div>
-      <div id="setMsg" class="msg-ok"></div>
-    </div>
-    <div id="saveStatus" style="text-align:center;color:#475569;font-size:12px;margin:8px 0 16px;">الحفظ المحلي مع مزامنة سحابية بعد تسجيل الدخول</div>
   </div>
 
-  <script>
-    const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-    const KEY = "yousser_union_areas_v2";
-    const SUPABASE_URL = "https://rlprxtahhqfnjiebklsr.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_DVsKKSneK898xSdDXn1VOQ_UjBilkwQ";
-    const ADMIN_EMAIL = "mshsaad@gmail.com";
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-    let syncChain = Promise.resolve();
-    let authenticated = false;
-    let remoteReady = false;
-
-    async function sendLoginLink() {
-      const msg = document.getElementById("authMessage");
-      const btn = document.getElementById("sendOtpBtn");
-      btn.disabled = true; msg.textContent = "جارٍ إرسال رابط الدخول...";
-      const { error } = await supabase.auth.signInWithOtp({ email: ADMIN_EMAIL, options: { emailRedirectTo: location.href.split("#")[0] } });
-      btn.disabled = false;
-      msg.textContent = error ? ("تعذر الإرسال: " + error.message) : "تم إرسال رابط الدخول. افتح بريدك واضغط الرابط للمتابعة.";
-    }
-
-    async function signOutApp() {
-      await supabase.auth.signOut();
-      authenticated = false; remoteReady = false;
-      document.getElementById("authGate").style.display = "flex";
-      document.getElementById("authMessage").textContent = "تم تسجيل الخروج.";
-      document.getElementById("signOutBtn").style.display = "none";
-    }
-
-    async function startCloudSession(session) {
-      if (!session || !session.user || (session.user.email || "").toLowerCase() !== ADMIN_EMAIL) {
-        authenticated = false;
-        document.getElementById("authGate").style.display = "flex";
-        document.getElementById("authMessage").textContent = "هذا البريد غير مصرح له بالدخول.";
-        if (session) await supabase.auth.signOut();
-        return;
-      }
-      authenticated = true;
-      document.getElementById("authGate").style.display = "none";
-      document.getElementById("signOutBtn").style.display = "inline-block";
-      document.getElementById("authMessage").textContent = "تم التحقق من الحساب.";
-      const status = document.getElementById("saveStatus");
-      if (status) status.textContent = "جارٍ تحميل بيانات الحسابات من قاعدة البيانات...";
-      try {
-        const { data, error } = await supabase.from("union_state").select("state").eq("id", 1).maybeSingle();
-        if (error) throw error;
-        if (data && data.state && Array.isArray(data.state.apartments) && data.state.monthsData) {
-          state = data.state;
-          localStorage.setItem(KEY, JSON.stringify(state));
-        } else {
-          const { error: insertError } = await supabase.from("union_state").upsert({ id: 1, state: state, updated_by: session.user.id });
-          if (insertError) throw insertError;
-        }
-        remoteReady = true;
-        render();
-        if (status) status.textContent = "متصل بقاعدة البيانات المركزية • تمت المزامنة";
-      } catch (err) {
-        remoteReady = false;
-        if (status) status.textContent = "تعذر الاتصال بقاعدة البيانات: " + err.message + " • البيانات المحلية محفوظة";
-      }
-    }
-
-    supabase.auth.onAuthStateChange((_event, session) => { if (session) setTimeout(() => startCloudSession(session), 0); });
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) startCloudSession(data.session);
-      else document.getElementById("authGate").style.display = "flex";
-    });
-
-    function initApts() {
-      const areas = [140, 145, 160];
-      const fees = [700, 725, 800];
-      const arr = [];
-      for (let i = 1; i <= 36; i++) {
-        const fl = Math.ceil(i / 3);
-        const u = ((i - 1) % 3) + 1;
-        const idx = (i - 1) % 3;
-        arr.push({
-          id: i,
-          name: "شقة " + i,
-          floor: "الدور " + fl,
-          area: areas[idx],
-          owner: "مالك شقة " + i + " (" + fl + "-" + u + ")",
-          phone: "",
-          fee: fees[idx],
-          balance: 0
-        });
-      }
-      return arr;
-    }
-
-    function newState(year, cash, carried) {
-      const monthsData = {};
-      for (let m = 0; m < 12; m++) monthsData[m] = { transactions: [], expenses: [] };
-      return {
-        year: year || 2026,
-        activeMonth: 0,
-        openingCash: Number(cash || 0),
-        apartments: carried ? carried.map(function(a) { return Object.assign({}, a); }) : initApts(),
-        monthsData: monthsData
-      };
-    }
-
-    function load() {
-      try {
-        const raw = localStorage.getItem(KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          if (p && Array.isArray(p.apartments) && p.monthsData) return p;
-        }
-      } catch (e) {}
-      return newState(2026, 0, null);
-    }
-
-    let state = load();
-
-    function persist() {
-      try {
-        localStorage.setItem(KEY, JSON.stringify(state));
-        const s = document.getElementById("saveStatus");
-        if (s) s.textContent = "تم الحفظ محليًا • جارٍ تجهيز المزامنة...";
-      } catch (e) {
-        alert("تعذر حفظ البيانات. يرجى تصدير نسخة احتياطية أو إخلاء مساحة التخزين.");
-        return;
-      }
-      if (!authenticated || !remoteReady) return;
-      const snapshot = JSON.parse(JSON.stringify(state));
-      syncChain = syncChain.then(async function() {
-        if (!navigator.onLine) throw new Error("لا يوجد اتصال بالإنترنت؛ ستبقى البيانات محفوظة محليًا");
-        const { data: userData } = await supabase.auth.getUser();
-        if (!userData.user || userData.user.email.toLowerCase() !== ADMIN_EMAIL) throw new Error("انتهت جلسة الدخول");
-        const { error } = await supabase.from("union_state").upsert({ id: 1, state: snapshot, updated_by: userData.user.id });
-        if (error) throw error;
-        const s = document.getElementById("saveStatus");
-        if (s) s.textContent = "تم الحفظ والمزامنة مع قاعدة البيانات المركزية • " + new Date().toLocaleString("ar-EG");
-      }).catch(function(err) {
-        const s = document.getElementById("saveStatus");
-        if (s) s.textContent = "الحفظ المحلي مكتمل؛ تعذرت المزامنة: " + err.message;
-      });
-    }
-
-    window.addEventListener("online", function() {
-      if (authenticated && remoteReady) persist();
-    });
-
-    function exportBackup() {
-      const payload = {
-        app: "Yousser Union Accounts",
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        state: state
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], {type: "application/json;charset=utf-8"});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "yousser-union-backup-" + state.year + "-" + new Date().toISOString().slice(0,10) + ".json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    }
-
-    function restoreBackup(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function() {
-        try {
-          const parsed = JSON.parse(reader.result);
-          const candidate = parsed && parsed.state ? parsed.state : parsed;
-          if (!candidate || !Array.isArray(candidate.apartments) || !candidate.monthsData) {
-            throw new Error("invalid backup");
-          }
-          if (!confirm("سيتم استبدال البيانات الحالية بمحتويات النسخة الاحتياطية. هل تريد المتابعة؟")) return;
-          state = candidate;
-          persist();
-          render();
-          alert("تمت استعادة النسخة الاحتياطية بنجاح.");
-        } catch (err) {
-          alert("ملف النسخة الاحتياطية غير صالح أو غير متوافق.");
-        } finally {
-          event.target.value = "";
-        }
-      };
-      reader.readAsText(file, "utf-8");
-    }
-
-    function num(n) {
-      return Number(n || 0).toLocaleString("en-US");
-    }
-
-    function calcBalances(upToMonth) {
-      const map = {};
-      state.apartments.forEach(function(a) {
-        const b = Number(a.balance || 0);
-        map[a.id] = Object.assign({}, a, {
-          currentCredit: b > 0 ? b : 0,
-          currentDebt: b < 0 ? Math.abs(b) : 0,
-          monthDue: 0,
-          monthPaid: 0,
-          monthCovered: 0
-        });
-      });
-
-      let cash = Number(state.openingCash || 0);
-      let out = { aptMap: map, monthStartCash: cash, monthEndCash: cash, monthCollected: 0, monthExpenses: 0 };
-
-      for (let m = 0; m <= upToMonth; m++) {
-        const md = state.monthsData[m] || { transactions: [], expenses: [] };
-        const startCash = cash;
-        let collected = 0;
-        let expenses = 0;
-
-        Object.keys(map).forEach(function(k) {
-          const apt = map[k];
-          apt.monthDue = 0;
-          apt.monthPaid = 0;
-          apt.monthCovered = 0;
-
-          const f = Number(apt.fee || 0);
-          if (f > 0) {
-            apt.monthDue = f;
-            let rem = f;
-            if (apt.currentCredit > 0) {
-              const used = Math.min(apt.currentCredit, rem);
-              apt.currentCredit -= used;
-              rem -= used;
-              apt.monthCovered = used;
-            }
-            if (rem > 0) apt.currentDebt += rem;
-          }
-        });
-
-        (md.transactions || []).forEach(function(tx) {
-          const apt = map[tx.aptId];
-          if (!apt) return;
-          const paid = Number(tx.paidAmount || 0);
-          const offset = Number(tx.creditDebtOffset || 0);
-          apt.monthPaid += paid;
-          collected += paid;
-          cash += paid;
-
-          if (offset > 0) apt.currentDebt = Math.max(0, apt.currentDebt - offset);
-
-          if (paid > 0) {
-            if (apt.currentDebt > 0) {
-              const s = Math.min(apt.currentDebt, paid);
-              apt.currentDebt -= s;
-              const extra = paid - s;
-              if (extra > 0) apt.currentCredit += extra;
-            } else {
-              apt.currentCredit += paid;
-            }
-          }
-        });
-
-        (md.expenses || []).forEach(function(exp) {
-          const amt = Number(exp.amount || 0);
-          expenses += amt;
-          cash -= amt;
-        });
-
-        out = {
-          aptMap: map,
-          monthStartCash: startCash,
-          monthEndCash: cash,
-          monthCollected: collected,
-          monthExpenses: expenses
-        };
-      }
-      return out;
-    }
-
-    function renderMonths() {
-      const bar = document.getElementById("monthsBar");
-      bar.innerHTML = "";
-      MONTHS.forEach(function(name, idx) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "m-btn" + (idx === state.activeMonth ? " active" : "");
-        b.textContent = name;
-        b.onclick = function() { state.activeMonth = idx; persist(); render(); };
-        bar.appendChild(b);
-      });
-    }
-
-    function areaClassRow(area) {
-      const a = Number(area);
-      if (a === 140) return "area-140";
-      if (a === 145) return "area-145";
-      return "area-160";
-    }
-
-    function areaTagHtml(area) {
-      const a = Number(area);
-      if (a === 140) return '<span class="area-tag-140">140 م²</span>';
-      if (a === 145) return '<span class="area-tag-145">145 م²</span>';
-      return '<span class="area-tag-160">' + a + ' م²</span>';
-    }
-
-    function render() {
-      document.getElementById("metaLine").textContent =
-        "السنة: " + state.year + " • " + MONTHS[state.activeMonth] + " • 36 وحدة";
-
-      renderMonths();
-      const c = calcBalances(state.activeMonth);
-      const apts = Object.keys(c.aptMap).map(function(k) { return c.aptMap[k]; });
-
-      const dueTotal = apts.reduce(function(s, a) { return s + a.monthDue; }, 0);
-      const debtTotal = apts.reduce(function(s, a) { return s + a.currentDebt; }, 0);
-      const debtCount = apts.filter(function(a) { return a.currentDebt > 0; }).length;
-      const creditTotal = apts.reduce(function(s, a) { return s + a.currentCredit; }, 0);
-      const creditCount = apts.filter(function(a) { return a.currentCredit > 0; }).length;
-
-      document.getElementById("summaryBoxes").innerHTML =
-        '<div class="s-box c-teal"><div class="s-title">رصيد الصندوق الحالي</div><div class="s-num ' + (c.monthEndCash < 0 ? "txt-red" : "txt-green") + '">' + num(c.monthEndCash) + ' ج.م</div></div>' +
-        '<div class="s-box"><div class="s-title">الاشتراك المستحق (' + MONTHS[state.activeMonth] + ')</div><div class="s-num txt-blue">' + num(dueTotal) + ' ج.م</div></div>' +
-        '<div class="s-box c-green"><div class="s-title">المحصّل خلال الشهر</div><div class="s-num txt-green">' + num(c.monthCollected) + ' ج.م</div></div>' +
-        '<div class="s-box c-orange"><div class="s-title">مصروفات الشهر (' + MONTHS[state.activeMonth] + ')</div><div class="s-num txt-orange">' + num(c.monthExpenses) + ' ج.م</div></div>' +
-        '<div class="s-box c-red"><div class="s-title">إجمالي المتأخرات (' + debtCount + ' شقق)</div><div class="s-num txt-red">' + num(debtTotal) + ' ج.م</div></div>' +
-        '<div class="s-box c-purple"><div class="s-title">رصيد دائن / مقدم (' + creditCount + ' شقق)</div><div class="s-num" style="color:#6d28d9;">' + num(creditTotal) + ' ج.م</div></div>';
-
-      const sel = document.getElementById("txApt");
-      const prevSel = sel.value;
-      sel.innerHTML = apts.map(function(a) {
-        return '<option value="' + a.id + '">' + a.name + ' - ' + (a.owner || "") + ' (' + a.floor + ' / ' + a.area + ' م²)</option>';
-      }).join("");
-      if (prevSel) sel.value = prevSel;
-
-      const q = ((document.getElementById("searchBox") && document.getElementById("searchBox").value) || "").trim().toLowerCase();
-      const list = q
-        ? apts.filter(function(a) {
-            return [a.name, a.floor, a.area + " م²", a.owner, a.phone].join(" ").toLowerCase().indexOf(q) !== -1;
-          })
-        : apts;
-
-      document.getElementById("aptsRows").innerHTML = list.length
-        ? list.map(function(a) {
-            const net = a.currentCredit - a.currentDebt;
-            const paidOk = (a.monthPaid + a.monthCovered) >= a.monthDue && a.monthDue > 0;
-            const stBadge = paidOk
-              ? '<span class="badge-paid">مسدد</span>'
-              : '<span class="badge-unpaid">لم يسدد</span>';
-            const lateHtml = a.currentDebt > 0
-              ? '<span class="badge-late">متأخر: ' + num(a.currentDebt) + ' ج.م</span>'
-              : '0';
-            const netStr = net > 0 ? "+" + num(net) + " (دائن)" : num(net);
-            const netCls = net > 0 ? "txt-green" : (net < 0 ? "txt-red" : "");
-
-            return '<tr class="' + areaClassRow(a.area) + '">' +
-              '<td><strong>' + a.name + '</strong></td>' +
-              '<td>' + a.floor + '</td>' +
-              '<td>' + areaTagHtml(a.area) + '</td>' +
-              '<td>' + (a.owner || "-") + '</td>' +
-              '<td dir="ltr">' + (a.phone || "-") + '</td>' +
-              '<td>' + stBadge + '</td>' +
-              '<td class="txt-blue">' + num(a.fee) + ' ج.م</td>' +
-              '<td class="txt-green">' + num(a.currentCredit) + '</td>' +
-              '<td>' + num(a.monthPaid) + '</td>' +
-              '<td>' + lateHtml + '</td>' +
-              '<td class="' + netCls + '">' + netStr + '</td>' +
-              '<td class="no-print"><button type="button" class="b-blue mini" onclick="pickApt(' + a.id + ',' + Number(a.fee || 0) + ')">تحصيل</button></td>' +
-            '</tr>';
-          }).join("")
-        : '<tr><td colspan="12">لا توجد نتائج مطابقة</td></tr>';
-
-      const md = state.monthsData[state.activeMonth] || { transactions: [], expenses: [] };
-      document.getElementById("txRows").innerHTML = md.transactions.length
-        ? md.transactions.map(function(tx, i) {
-            const apt = c.aptMap[tx.aptId];
-            return '<tr>' +
-              '<td>' + (i + 1) + '</td>' +
-              '<td>' + (apt ? apt.name : tx.aptId) + '</td>' +
-              '<td>' + (apt ? (apt.owner || "-") : "-") + '</td>' +
-              '<td class="txt-green">' + num(tx.paidAmount) + ' ج.م</td>' +
-              '<td class="txt-blue">' + num(tx.creditDebtOffset) + ' ج.م</td>' +
-              '<td>' + (tx.note || "-") + '</td>' +
-              '<td class="btn-row no-print">' +
-                '<button type="button" class="b-orange mini" onclick="editTx(&quot;' + tx.id + '&quot;)">تعديل</button>' +
-                '<button type="button" class="b-red mini" onclick="delTx(&quot;' + tx.id + '&quot;)">حذف</button>' +
-              '</td>' +
-            '</tr>';
-          }).join("")
-        : '<tr><td colspan="7">لا توجد حركات تحصيل في ' + MONTHS[state.activeMonth] + '</td></tr>';
-
-      document.getElementById("expRows").innerHTML = md.expenses.length
-        ? md.expenses.map(function(exp, i) {
-            return '<tr>' +
-              '<td>' + (i + 1) + '</td>' +
-              '<td>' + exp.category + '</td>' +
-              '<td class="txt-orange">' + num(exp.amount) + ' ج.م</td>' +
-              '<td>' + (exp.note || "-") + '</td>' +
-              '<td class="btn-row no-print">' +
-                '<button type="button" class="b-orange mini" onclick="editExp(&quot;' + exp.id + '&quot;)">تعديل</button>' +
-                '<button type="button" class="b-red mini" onclick="delExp(&quot;' + exp.id + '&quot;)">حذف</button>' +
-              '</td>' +
-            '</tr>';
-          }).join("")
-        : '<tr><td colspan="5">لا توجد مصروفات مسجلة في ' + MONTHS[state.activeMonth] + '</td></tr>';
-
-      renderSettings();
-      renderClosing();
-    }
-
-    function pickApt(id, fee) {
-      document.getElementById("txApt").value = id;
-      document.getElementById("txPaid").value = fee || 0;
-      document.getElementById("txPaid").focus();
-    }
-
-    function saveTx(e) {
-      e.preventDefault();
-      const editId = document.getElementById("txEditId").value;
-      const aptId = Number(document.getElementById("txApt").value);
-      const paidAmount = Number(document.getElementById("txPaid").value || 0);
-      const creditDebtOffset = Number(document.getElementById("txCreditDebt").value || 0);
-      const note = document.getElementById("txNote").value.trim();
-
-      const arr = state.monthsData[state.activeMonth].transactions;
-      if (editId) {
-        const item = arr.find(function(x) { return x.id === editId; });
-        if (item) {
-          item.aptId = aptId;
-          item.paidAmount = paidAmount;
-          item.creditDebtOffset = creditDebtOffset;
-          item.note = note;
-        }
-      } else {
-        arr.push({ id: "tx_" + Date.now() + "_" + Math.floor(Math.random() * 1000), aptId: aptId, paidAmount: paidAmount, creditDebtOffset: creditDebtOffset, note: note });
-      }
-      clearTxForm();
-      persist();
-      render();
-    }
-
-    function editTx(id) {
-      const item = state.monthsData[state.activeMonth].transactions.find(function(x) { return x.id === id; });
-      if (!item) return;
-      document.getElementById("txEditId").value = item.id;
-      document.getElementById("txApt").value = item.aptId;
-      document.getElementById("txPaid").value = item.paidAmount;
-      document.getElementById("txCreditDebt").value = item.creditDebtOffset || 0;
-      document.getElementById("txNote").value = item.note || "";
-      document.getElementById("txSubmitBtn").textContent = "تحديث التحصيل";
-    }
-
-    function delTx(id) {
-      if (!confirm("حذف هذه الحركة وإعادة حساب الأرصدة؟")) return;
-      const md = state.monthsData[state.activeMonth];
-      md.transactions = md.transactions.filter(function(x) { return x.id !== id; });
-      persist();
-      render();
-    }
-
-    function clearTxForm() {
-      document.getElementById("txEditId").value = "";
-      document.getElementById("txPaid").value = "";
-      document.getElementById("txCreditDebt").value = "0";
-      document.getElementById("txNote").value = "";
-      document.getElementById("txSubmitBtn").textContent = "حفظ التحصيل";
-    }
-
-    function saveExp(e) {
-      e.preventDefault();
-      const editId = document.getElementById("expEditId").value;
-      const category = document.getElementById("expCat").value;
-      const amount = Number(document.getElementById("expAmt").value || 0);
-      const note = document.getElementById("expNote").value.trim();
-
-      const arr = state.monthsData[state.activeMonth].expenses;
-      if (editId) {
-        const item = arr.find(function(x) { return x.id === editId; });
-        if (item) {
-          item.category = category;
-          item.amount = amount;
-          item.note = note;
-        }
-      } else {
-        arr.push({ id: "exp_" + Date.now() + "_" + Math.floor(Math.random() * 1000), category: category, amount: amount, note: note });
-      }
-      clearExpForm();
-      persist();
-      render();
-    }
-
-    function editExp(id) {
-      const item = state.monthsData[state.activeMonth].expenses.find(function(x) { return x.id === id; });
-      if (!item) return;
-      document.getElementById("expEditId").value = item.id;
-      document.getElementById("expCat").value = item.category;
-      document.getElementById("expAmt").value = item.amount;
-      document.getElementById("expNote").value = item.note || "";
-    }
-
-    function delExp(id) {
-      if (!confirm("حذف هذا المصروف؟")) return;
-      const md = state.monthsData[state.activeMonth];
-      md.expenses = md.expenses.filter(function(x) { return x.id !== id; });
-      persist();
-      render();
-    }
-
-    function clearExpForm() {
-      document.getElementById("expEditId").value = "";
-      document.getElementById("expAmt").value = "";
-      document.getElementById("expNote").value = "";
-    }
-
-    function renderSettings() {
-      document.getElementById("setYear").value = state.year;
-      document.getElementById("setOpenCash").value = state.openingCash || 0;
-
-      document.getElementById("setRows").innerHTML = state.apartments.map(function(a) {
-        return '<tr class="' + areaClassRow(a.area) + '">' +
-          '<td><strong>' + a.name + '</strong></td>' +
-          '<td><input type="text" id="sFl_' + a.id + '" value="' + (a.floor || "") + '" /></td>' +
-          '<td><select id="sAr_' + a.id + '">' +
-            '<option value="140"' + (Number(a.area) === 140 ? " selected" : "") + '>140 م²</option>' +
-            '<option value="145"' + (Number(a.area) === 145 ? " selected" : "") + '>145 م²</option>' +
-            '<option value="160"' + (Number(a.area) === 160 ? " selected" : "") + '>160 م²</option>' +
-          '</select></td>' +
-          '<td><input type="text" id="sOw_' + a.id + '" value="' + (a.owner || "") + '" /></td>' +
-          '<td><input type="text" id="sPh_' + a.id + '" value="' + (a.phone || "") + '" /></td>' +
-          '<td><input type="number" id="sFe_' + a.id + '" value="' + Number(a.fee || 0) + '" min="0" step="0.01" /></td>' +
-          '<td><input type="number" id="sBa_' + a.id + '" value="' + Number(a.balance || 0) + '" step="0.01" /></td>' +
-        '</tr>';
-      }).join("");
-    }
-
-    function applyBulk() {
-      const v = Number(document.getElementById("setBulkFee").value);
-      if (isNaN(v) || v < 0) return;
-      state.apartments.forEach(function(a) {
-        const el = document.getElementById("sFe_" + a.id);
-        if (el) el.value = v;
-      });
-    }
-
-    function saveSettings() {
-      state.year = Number(document.getElementById("setYear").value) || state.year;
-      state.openingCash = Number(document.getElementById("setOpenCash").value || 0);
-      state.apartments.forEach(function(a) {
-        a.floor = document.getElementById("sFl_" + a.id).value.trim() || a.floor;
-        a.area = Number(document.getElementById("sAr_" + a.id).value) || a.area;
-        a.owner = document.getElementById("sOw_" + a.id).value.trim();
-        a.phone = document.getElementById("sPh_" + a.id).value.trim();
-        a.fee = Number(document.getElementById("sFe_" + a.id).value || 0);
-        a.balance = Number(document.getElementById("sBa_" + a.id).value || 0);
-      });
-      persist();
-      render();
-      document.getElementById("setMsg").textContent = "تم حفظ وتطبيق الإعدادات بنجاح.";
-    }
-
-    function clearAll() {
-      if (!confirm("تحذير: سيتم حذف جميع بيانات التحصيل والمصروفات والإعدادات من هذا الجهاز. هل أنشأت نسخة احتياطية وتريد المتابعة؟")) return;
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      const yr = Number(document.getElementById("setYear") && document.getElementById("setYear").value) || 2026;
-      state = newState(yr, 0, null);
-      persist();
-      render();
-    }
-
-    function yearTotals() {
-      let col = 0, exp = 0;
-      for (let m = 0; m < 12; m++) {
-        const md = state.monthsData[m] || { transactions: [], expenses: [] };
-        col += md.transactions.reduce(function(s, t) { return s + Number(t.paidAmount || 0); }, 0);
-        exp += md.expenses.reduce(function(s, e) { return s + Number(e.amount || 0); }, 0);
-      }
-      return { col: col, exp: exp };
-    }
-
-    function renderClosing() {
-      const mc = calcBalances(state.activeMonth);
-      const yc = calcBalances(11);
-      const yt = yearTotals();
-
-      document.getElementById("closingBox").innerHTML =
-        '<h3>الحساب الختامي الشهري (' + MONTHS[state.activeMonth] + ' ' + state.year + ')</h3>' +
-        '<p>رصيد أول الشهر: <strong>' + num(mc.monthStartCash) + ' ج.م</strong> | ' +
-        'المحصّل: <strong class="txt-green">' + num(mc.monthCollected) + ' ج.م</strong> | ' +
-        'المصروفات: <strong class="txt-orange">' + num(mc.monthExpenses) + ' ج.م</strong> | ' +
-        'رصيد آخر الشهر: <strong class="txt-blue">' + num(mc.monthEndCash) + ' ج.م</strong></p>' +
-        '<hr/>' +
-        '<h3>الحساب الختامي السنوي (' + state.year + ')</h3>' +
-        '<p>رصيد افتتاح السنة: <strong>' + num(state.openingCash) + ' ج.م</strong> | ' +
-        'إجمالي المحصّل السنوي: <strong class="txt-green">' + num(yt.col) + ' ج.م</strong> | ' +
-        'إجمالي المصروفات السنوية: <strong class="txt-orange">' + num(yt.exp) + ' ج.م</strong> | ' +
-        'الرصيد الختامي آخر السنة: <strong class="txt-purple">' + num(yc.monthEndCash) + ' ج.م</strong></p>' +
-        '<button type="button" class="b-purple no-print" onclick="closeYear()">إغلاق السنة ' + state.year + ' وتصفير السنة الجديدة مع ترحيل الرصيد الباقي فقط</button>';
-    }
-
-    function exportPdf(kind) {
-      const isM = (kind === "monthly");
-      const mc = calcBalances(state.activeMonth);
-      const yc = calcBalances(11);
-      const yt = yearTotals();
-      const rowsApts = Object.keys(mc.aptMap).map(function(k) { return mc.aptMap[k]; });
-
-      const title = isM
-        ? "الملخص الشهري - اتحاد ملاك اليسر (" + MONTHS[state.activeMonth] + " " + state.year + ")"
-        : "الملخص السنوي - اتحاد ملاك اليسر (سنة " + state.year + ")";
-
-      const sumRows = isM
-        ? '<tr><td>رصيد أول الشهر</td><td>' + num(mc.monthStartCash) + ' ج.م</td></tr>' +
-          '<tr><td>المحصّل خلال الشهر</td><td>' + num(mc.monthCollected) + ' ج.م</td></tr>' +
-          '<tr><td>مصروفات الشهر</td><td>' + num(mc.monthExpenses) + ' ج.م</td></tr>' +
-          '<tr><td>رصيد آخر الشهر</td><td><strong>' + num(mc.monthEndCash) + ' ج.م</strong></td></tr>'
-        : '<tr><td>رصيد افتتاح السنة</td><td>' + num(state.openingCash) + ' ج.م</td></tr>' +
-          '<tr><td>إجمالي المحصّل السنوي</td><td>' + num(yt.col) + ' ج.م</td></tr>' +
-          '<tr><td>إجمالي المصروفات السنوية</td><td>' + num(yt.exp) + ' ج.م</td></tr>' +
-          '<tr><td>الرصيد الختامي آخر السنة</td><td><strong>' + num(yc.monthEndCash) + ' ج.م</strong></td></tr>';
-
-      const bodyApts = rowsApts.map(function(a) {
-        const net = a.currentCredit - a.currentDebt;
-        const st = isM
-          ? (((a.monthPaid + a.monthCovered) >= a.monthDue && a.monthDue > 0) ? "مسدد" : "لم يسدد")
-          : (a.currentDebt > 0 ? "متأخر" : (a.currentCredit > 0 ? "رصيد دائن" : "منتظم"));
-        return '<tr><td>' + a.name + '</td><td>' + a.floor + '</td><td>' + a.area + ' م²</td><td>' + (a.owner || "-") + '</td><td>' + st + '</td><td>' + num(a.currentCredit) + '</td><td>' + num(a.currentDebt) + '</td><td>' + num(net) + '</td></tr>';
-      }).join("");
-
-      const w = window.open("", "_blank", "width=950,height=700");
-      if (!w) { alert("يرجى السماح بالنوافذ المنبثقة لحفظ التقرير كـ PDF."); return; }
-      w.document.write(
-        '<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>' + title + '</title>' +
-        '<style>body{font-family:Tahoma,Arial,sans-serif;padding:22px;}h2{color:#102a43;border-bottom:2px solid #cbd5e1;padding-bottom:6px;}' +
-        'table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px;}th,td{border:1px solid #cbd5e1;padding:6px;text-align:center;}th{background:#1e293b;color:#fff;}</style></head><body>' +
-        '<h2>' + title + '</h2><table><thead><tr><th>البند</th><th>القيمة</th></tr></thead><tbody>' + sumRows + '</tbody></table>' +
-        '<h3>بيان الشقق (36 وحدة)</h3><table><thead><tr><th>الشقة</th><th>الدور</th><th>المساحة</th><th>صاحب الشقة</th><th>الحالة</th><th>رصيد دائن</th><th>المتأخرات</th><th>الرصيد الصافي</th></tr></thead><tbody>' + bodyApts + '</tbody></table>' +
-        '<script>window.onload=function(){window.print();};<\/script></body></html>'
-      );
-      w.document.close();
-    }
-
-    function closeYear() {
-      const nextY = Number(state.year) + 1;
-      if (!confirm("تصفير سجلات سنة " + nextY + " وترحيل الرصيد الصافي الباقي فقط لكل شقة وللصندوق؟")) return;
-      const dec = calcBalances(11);
-      const carried = Object.keys(dec.aptMap).map(function(k) {
-        const a = dec.aptMap[k];
-        return { id: a.id, name: a.name, floor: a.floor, area: a.area, owner: a.owner, phone: a.phone, fee: a.fee, balance: a.currentCredit - a.currentDebt };
-      });
-      state = newState(nextY, dec.monthEndCash, carried);
-      persist();
-      render();
-      alert("تم الترحيل إلى سنة " + nextY + " وتصفير السنة الجديدة.");
-    }
-
-    function openTab(name) {
-      ["dashboard", "expenses", "closing", "settings"].forEach(function(t) {
-        const el = document.getElementById("sec-" + t);
-        if (el) el.style.display = (t === name) ? "block" : "none";
-      });
-    }
-
-    render();
-
-    // Offline app shell: works after the first successful visit on HTTPS hosting.
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-      window.addEventListener("load", function() {
-        navigator.serviceWorker.register("./service-worker.js").catch(function(err) {
-          console.warn("Service worker registration failed", err);
-        });
-      });
-    }
-  </script>
+  <!-- Modal: تحديث جماعي للشقق -->
+  <div id="bulkModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="bulkModalTitle">تحديث جماعي للشقق</h3>
+        <button type="button" class="modal-close" onclick="closeModal('bulkModal')" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:var(--slate);">عدّل الاشتراكات حسب المساحة أو غيّر حالة الإشغال لجميع الشقق دفعة واحدة.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="bulkF140">اشتراك 140 م²</label>
+            <input type="number" id="bulkF140" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="bulkF145">اشتراك 145 م²</label>
+            <input type="number" id="bulkF145" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="bulkF160">اشتراك 160 م²</label>
+            <input type="number" id="bulkF160" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="bulkDisc">خصم غير المقيم</label>
+            <input type="number" id="bulkDisc" min="0" step="0.01" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-amber btn-block" onclick="applyBulkFees()">✅ تطبيق الاشتراكات والخصم على كل الشقق</button>
+        <hr style="border:none; border-top:1px solid var(--border);" />
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" style="flex:1;" onclick="applyBulkResident(true)">🏠 تعيين الكل كمقيم</button>
+          <button type="button" class="btn btn-ghost" style="flex:1;" onclick="applyBulkResident(false)">🚪 تعيين الكل كغير مقيم</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('bulkModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: إضافة / تعديل دفعة -->
+  <div id="payModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="payModalTitle">تسجيل دفعة جديدة</h3>
+        <button type="button" class="modal-close" onclick="closeModal('payModal')" aria-label="إغلاق">×</button>
+      </div>
+      <form id="payForm" onsubmit="savePayForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="payEditId" />
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="payApt">الشقة وصاحبها *</label>
+              <select id="payApt" required onchange="updatePayPreview()"></select>
+            </div>
+            <div class="field">
+              <label for="payMonth">شهر المحاسبة *</label>
+              <input type="month" id="payMonth" required onchange="updatePayPreview()" />
+            </div>
+            <div class="field">
+              <label for="payDate">تاريخ الدفع الفعلي *</label>
+              <input type="date" id="payDate" required />
+            </div>
+            <div class="field">
+              <label for="payAmount">المبلغ المدفوع فعلاً *</label>
+              <input type="number" id="payAmount" min="0.01" step="0.01" required oninput="updatePayPreview()" placeholder="0" />
+              <span class="hint">أي زيادة عن الاستحقاق تُرحّل تلقائياً كمقدم دائن.</span>
+            </div>
+            <div class="field">
+              <label for="payMethod">طريقة الدفع</label>
+              <select id="payMethod">
+                <option value="cash">نقدي (كاش)</option>
+                <option value="instapay">إنستاباي</option>
+                <option value="bank">تحويل بنكي</option>
+                <option value="vodafone">محفظة إلكترونية</option>
+                <option value="other">أخرى</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="payReceipt">رقم الإيصال (اختياري)</label>
+              <input type="text" id="payReceipt" placeholder="مثال: 1045" />
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="fillSuggestedPayment()">💡 تعبئة المبلغ المستحق</button>
+            </div>
+            <div class="field span-2">
+              <label for="payNote">ملاحظة</label>
+              <input type="text" id="payNote" placeholder="مثلاً: سداد شهري + جزء من المتأخرات" />
+            </div>
+          </div>
+          <div class="live-preview-box" id="payPreviewBox"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('payModal')">إلغاء</button>
+          <button type="submit" class="btn btn-teal">💾 حفظ الدفعة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: إضافة / تعديل مصروف -->
+  <div id="expModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="expModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="expModalTitle">تسجيل مصروف جديد</h3>
+        <button type="button" class="modal-close" onclick="closeModal('expModal')" aria-label="إغلاق">×</button>
+      </div>
+      <form id="expForm" onsubmit="saveExpForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="expEditId" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="expMonth">شهر المحاسبة *</label>
+              <input type="month" id="expMonth" required />
+            </div>
+            <div class="field">
+              <label for="expDate">تاريخ الصرف *</label>
+              <input type="date" id="expDate" required />
+            </div>
+            <div class="field">
+              <label for="expCat">الفئة *</label>
+              <select id="expCat" required></select>
+            </div>
+            <div class="field">
+              <label for="expAmount">المبلغ *</label>
+              <input type="number" id="expAmount" min="0.01" step="0.01" required placeholder="0" />
+            </div>
+            <div class="field span-2">
+              <label for="expReceipt">رقم الفاتورة / الإيصال (اختياري)</label>
+              <input type="text" id="expReceipt" placeholder="مثال: INV-22" />
+            </div>
+            <div class="field span-2">
+              <label for="expNote">البيان / الملاحظة</label>
+              <textarea id="expNote" placeholder="تفاصيل المصروف..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('expModal')">إلغاء</button>
+          <button type="submit" class="btn btn-amber">💾 حفظ المصروف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: إدارة فئات المصروفات -->
+  <div id="catsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="catsModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="catsModalTitle">إدارة فئات المصروفات</h3>
+        <button type="button" class="modal-close" onclick="closeModal('catsModal')" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="catForm" onsubmit="saveCatForm(event)">
+          <input type="hidden" id="catEditKey" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
+            <div class="field grow">
+              <label for="catLabel">اسم الفئة</label>
+              <input type="text" id="catLabel" placeholder="مثال: نظافة، أمن، تشجير..." required />
+            </div>
+            <div class="field" style="min-width:74px; max-width:86px;">
+              <label for="catColor">اللون</label>
+              <input type="color" id="catColor" value="#0f766e" style="height:40px; padding:3px;" />
+            </div>
+            <button type="submit" id="catSubmitBtn" class="btn btn-teal">＋ إضافة</button>
+            <button type="button" id="catCancelEditBtn" class="btn btn-ghost" style="display:none;" onclick="resetCatForm()">إلغاء</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>الفئة</th><th>مرات الاستخدام</th><th>إجراءات</th></tr>
+            </thead>
+            <tbody id="catsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('catsModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: كشف حساب شقة -->
+  <div id="stmtModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="stmtModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h3 id="stmtModalTitle">كشف حساب الشقة</h3>
+        <button type="button" class="modal-close" onclick="closeModal('stmtModal')" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body" id="stmtModalBody"></div>
+      <div class="modal-foot" id="stmtModalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Modal: قائمة المزيد للموبايل -->
+  <div id="moreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="المزيد من الصفحات">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>المزيد</h3>
+        <button type="button" class="modal-close" onclick="closeModal('moreModal')" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body" style="gap:8px;">
+        <button type="button" class="btn btn-ghost btn-block" style="justify-content:flex-start; padding:13px 16px;" onclick="closeModal('moreModal'); go('exps')">📤 المصروفات وفئاتها</button>
+        <button type="button" class="btn btn-ghost btn-block" style="justify-content:flex-start; padding:13px 16px;" onclick="closeModal('moreModal'); go('reps')">📈 التقارير والملخصات PDF</button>
+        <button type="button" class="btn btn-ghost btn-block" style="justify-content:flex-start; padding:13px 16px;" onclick="closeModal('moreModal'); go('setg')">⚙️ الإعدادات والنسخ الاحتياطي</button>
+        <button type="button" class="btn btn-primary btn-block" style="justify-content:flex-start; padding:13px 16px;" onclick="closeModal('moreModal'); printMonthlySummary()">🖨️ طباعة ملخص الشهر PDF</button>
+        <button type="button" class="btn btn-teal btn-block" style="justify-content:flex-start; padding:13px 16px;" onclick="closeModal('moreModal'); manualSync()">🔄 مزامنة مع قاعدة البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعارات Toast -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- منطقة الطباعة A4 / PDF -->
+  <div id="printArea"></div>
+
+  <script src="./app.js"></script>
 </body>
 </html>
