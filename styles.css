@@ -1279,3 +1279,13 @@ tr.total-row td {
   .table-wrap.responsive-cards td.no-label { justify-content: flex-end; }
   .table-wrap.responsive-cards td .apt-cell { text-align: left; }
 }
+
+/* إصلاح: إبقاء أزرار الحفظ ظاهرة في النوافذ التي تحتوي على نموذج */
+.modal > form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.modal-body { flex: 1 1 auto; min-height: 0; }
+.modal-head, .modal-foot { flex-shrink: 0; }
+@supports (height: 100dvh) {
+  .modal { max-height: 92dvh; }
+  @media (max-width: 640px) { .modal { max-height: 90dvh; } }
+}
+.modal-foot { padding-bottom: calc(13px + env(safe-area-inset-bottom, 0px)); }
